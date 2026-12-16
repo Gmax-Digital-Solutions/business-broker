@@ -17,7 +17,7 @@ const initialState: ContactActionState = {
 };
 
 const fieldClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
 function FieldError({
   errors,
@@ -51,7 +51,7 @@ function InquiryField({
   return (
     <div>
       <label
-        className="text-brand-navy mb-1.5 block text-sm font-semibold"
+        className="text-ink mb-1.5 block text-sm font-semibold"
         htmlFor={id}
       >
         {label}
@@ -79,17 +79,17 @@ export function ContactInquiryForm() {
       id="contact-inquiry"
     >
       <div className="border-border border-b pb-5">
-        <p className="text-brand-bronze inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase">
+        <p className="label-mono text-brass-deep inline-flex items-center gap-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Contact inquiry
         </p>
         <h2
-          className="font-heading text-brand-navy mt-3 text-2xl font-semibold sm:text-3xl"
+          className="font-heading text-ink mt-3 text-2xl sm:text-3xl"
           id="contact-inquiry-heading"
         >
           Tell us what you are exploring
         </h2>
-        <p className="text-brand-slate mt-2 text-sm leading-6">
+        <p className="text-stone mt-2 text-sm leading-6">
           Share basic contact information and a brief, non-confidential message.
         </p>
       </div>
@@ -190,14 +190,14 @@ export function ContactInquiryForm() {
           <div className="flex items-start gap-2">
             <input
               {...errorProps("consent", "contact-consent")}
-              className="accent-brand-navy mt-1 size-4 shrink-0"
+              className="accent-ink mt-1 size-4 shrink-0"
               id="contact-consent"
               name="consent"
               required
               type="checkbox"
             />
             <label
-              className="text-brand-slate text-xs leading-5"
+              className="text-stone text-xs leading-5"
               htmlFor="contact-consent"
             >
               I agree to be contacted about this inquiry.
@@ -209,14 +209,14 @@ export function ContactInquiryForm() {
           />
         </div>
 
-        <p className="text-brand-slate text-xs leading-5">
+        <p className="text-stone text-xs leading-5">
           This public form is not for confidential records or financial account
           information. Submitting it does not guarantee confidentiality or
           create an advisory or attorney-client relationship.
         </p>
 
         <Button
-          className="min-h-11 bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
+          className="min-h-11 bg-brass text-ink hover:bg-brass/90"
           disabled={pending}
           type="submit"
         >

@@ -52,10 +52,10 @@ export const demoFeaturedListings = [
 })[];
 
 export const homepageStats: StatItem[] = [
-  { value: "$125M+", label: "Closed transactions" },
-  { value: "25+ Years", label: "Local market expertise" },
-  { value: "450+", label: "Businesses sold" },
-  { value: "100%", label: "Strict confidentiality" },
+  { value: "Confidential", label: "Every listing under NDA" },
+  { value: "SW Florida", label: "Sarasota to Naples" },
+  { value: "3 paths", label: "Buy · Sell · Franchise" },
+  { value: "24h", label: "Inquiry response goal" },
 ];
 
 export const homepagePersonas: PersonaItem[] = [
@@ -213,29 +213,12 @@ export const recentClosings: ClosingItem[] = [
   },
 ];
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Exceptional discretion throughout the marketing period. The sale closed near our target valuation without operational disruption.",
-    name: "Founder & Principal",
-    title: "Light Manufacturing",
-    organization: "Sarasota",
-  },
-  {
-    quote:
-      "They helped us navigate financing, organize financial reviews, and keep the closing process moving.",
-    name: "Strategic Acquirer",
-    title: "Commercial Services Group",
-    organization: "Florida",
-  },
-  {
-    quote:
-      "Their process focused attention on qualified buyers and made the confidential review more manageable.",
-    name: "Operating Partner",
-    title: "Hospitality",
-    organization: "Bradenton",
-  },
-];
+/**
+ * Real client testimonials only. The "In their words" section is not rendered
+ * while this is empty. Shape per entry:
+ * { quote: string; name: string; title: string; organization: string }
+ */
+export const testimonials: Testimonial[] = [];
 
 export const homepageFaqs: FaqItem[] = [
   {

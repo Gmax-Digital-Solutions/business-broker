@@ -1,7 +1,13 @@
 import { cn } from "@/lib/utils";
+import { withEmphasis } from "@/src/components/emphasis";
+import { Reveal } from "@/src/components/motion/reveal";
+import { SplitHeading } from "@/src/components/motion/split-heading";
+
+export { withEmphasis };
 
 type SectionHeadingProps = {
   eyebrow?: string;
+  /** Wrap one word in *asterisks* to set it in italic serif. */
   title: string;
   description?: string;
   align?: "left" | "center";
@@ -19,44 +25,52 @@ export function SectionHeading({
   inverse = false,
   className,
 }: SectionHeadingProps) {
-  const HeadingTag = headingLevel;
+  const isPageTitle = headingLevel === "h1";
 
+  // Headline words rise first; eyebrow and intro fade up after.
   return (
     <div
       className={cn(
-        "space-y-4",
+        "max-w-3xl",
         align === "center" && "mx-auto text-center",
         className,
       )}
     >
       {eyebrow ? (
-        <p
+        <Reveal
+          after={0.3}
+          as="p"
           className={cn(
-            "font-heading text-xs font-bold tracking-[0.16em] uppercase",
-            inverse ? "text-brand-gold" : "text-brand-bronze",
+            "label-mono mb-5",
+            align === "center" && "mx-auto",
+            inverse ? "text-brass" : "text-brass-deep",
           )}
         >
           {eyebrow}
-        </p>
+        </Reveal>
       ) : null}
-      <HeadingTag
+      <SplitHeading
+        as={headingLevel}
         className={cn(
-          "font-heading text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-5xl",
-          inverse ? "text-primary-foreground" : "text-brand-navy",
+          isPageTitle ? "type-display-sm" : "type-h2",
+          inverse ? "text-sand" : "text-ink",
         )}
+        play={isPageTitle ? "load" : "scroll"}
       >
-        {title}
-      </HeadingTag>
+        {withEmphasis(title)}
+      </SplitHeading>
       {description ? (
-        <p
+        <Reveal
+          after={0.45}
+          as="p"
           className={cn(
-            "max-w-2xl text-base leading-7 sm:text-lg",
+            "mt-6",
             align === "center" && "mx-auto",
-            inverse ? "text-primary-foreground/80" : "text-brand-slate",
+            inverse ? "text-mist" : "text-stone",
           )}
         >
           {description}
-        </p>
+        </Reveal>
       ) : null}
     </div>
   );

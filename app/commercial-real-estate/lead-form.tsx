@@ -20,7 +20,7 @@ const initialState: CommercialInquiryState = {
 };
 
 const fieldClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
 function FieldError({
   errors,
@@ -54,7 +54,7 @@ function InquiryField({
   return (
     <div>
       <label
-        className="text-brand-navy mb-1.5 block text-sm font-semibold"
+        className="text-ink mb-1.5 block text-sm font-semibold"
         htmlFor={id}
       >
         {label}
@@ -73,15 +73,15 @@ export function CommercialInquiryForm() {
 
   return (
     <section
-      className="bg-brand-navy text-primary-foreground grid gap-8 rounded-xl p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12"
+      className="bg-ink text-primary-foreground grid gap-8 rounded-xl p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12"
       id="commercial-inquiry"
     >
       <div className="flex flex-col justify-center">
-        <p className="text-brand-gold inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase">
+        <p className="label-mono text-brass inline-flex items-center gap-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Commercial property inquiry
         </p>
-        <h2 className="font-heading mt-3 text-3xl leading-tight font-semibold sm:text-4xl">
+        <h2 className="font-heading mt-3 text-3xl leading-tight sm:text-4xl">
           Looking for a property that is not listed publicly?
         </h2>
         <p className="text-primary-foreground/80 mt-4 text-sm leading-6">
@@ -93,14 +93,14 @@ export function CommercialInquiryForm() {
           qualification and disclosure steps are completed. A request does not
           guarantee access or availability.
         </p>
-        <p className="text-brand-gold mt-3 text-xs leading-5">
+        <p className="text-brass mt-3 text-xs leading-5">
           Any financing is subject to lender approval and underwriting.
         </p>
       </div>
 
       <form
         action={formAction}
-        className="border-primary-foreground/20 bg-card space-y-4 rounded-lg border p-5 text-brand-navy sm:p-6"
+        className="border-primary-foreground/20 bg-card space-y-4 rounded-lg border p-5 text-ink sm:p-6"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <InquiryField
@@ -303,14 +303,14 @@ export function CommercialInquiryForm() {
                   : undefined
               }
               aria-invalid={Boolean(state.fieldErrors?.consent)}
-              className="accent-brand-navy mt-1 size-4 shrink-0"
+              className="accent-ink mt-1 size-4 shrink-0"
               id="commercial-consent"
               name="consent"
               required
               type="checkbox"
             />
             <label
-              className="text-brand-slate text-xs leading-5"
+              className="text-stone text-xs leading-5"
               htmlFor="commercial-consent"
             >
               I agree to be contacted about this commercial property inquiry.
@@ -320,7 +320,7 @@ export function CommercialInquiryForm() {
         </div>
 
         <Button
-          className="min-h-11 bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
+          className="min-h-11 bg-brass text-ink hover:bg-brass/90"
           disabled={pending}
           type="submit"
         >

@@ -8,7 +8,6 @@ import {
   buildFranchiseSeedRows,
   summarizeBusinessListings,
 } from "./seed/generators";
-import { ensureSampleSvgAssets } from "./seed/images";
 
 const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!connectionString) {
@@ -23,11 +22,21 @@ const BUSINESS_BATCH_SIZE = 25;
 const COMMERCIAL_BATCH_SIZE = 20;
 const FRANCHISE_BATCH_SIZE = 12;
 
+// Current seed ID prefix, plus the legacy prefix from before the rebrand so
+// re-seeding an older database leaves no stale sample rows behind.
+const SEED_ID_PREFIX = "PGA-";
+const LEGACY_SEED_ID_PREFIXES = ["BBW-"];
+const seededIdFilter = {
+  OR: [SEED_ID_PREFIX, ...LEGACY_SEED_ID_PREFIXES].map((prefix) => ({
+    id: { startsWith: prefix },
+  })),
+};
+
 async function resetSeededRecords() {
   await prisma.$transaction(async (tx) => {
-    await tx.businessListing.deleteMany({ where: { id: { startsWith: "BBW-" } } });
-    await tx.commercialProperty.deleteMany({ where: { id: { startsWith: "BBW-" } } });
-    await tx.franchiseOpportunity.deleteMany({ where: { id: { startsWith: "BBW-" } } });
+    await tx.businessListing.deleteMany({ where: seededIdFilter });
+    await tx.commercialProperty.deleteMany({ where: seededIdFilter });
+    await tx.franchiseOpportunity.deleteMany({ where: seededIdFilter });
   });
 }
 
@@ -106,7 +115,6 @@ async function seedFranchiseOpportunities() {
 async function main() {
   faker.seed(42);
 
-  const sampleAssets = await ensureSampleSvgAssets();
   await resetSeededRecords();
 
   const businessRows = await seedBusinessListings();
@@ -116,7 +124,6 @@ async function main() {
   const summary = summarizeBusinessListings(businessRows);
 
   console.log("Sample data seeded successfully.");
-  console.log(`Generated ${sampleAssets.length} placeholder SVG assets in public/sample.`);
   console.log("Business listings:");
   console.table({
     total: businessRows.length,

@@ -2,15 +2,21 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { withEmphasis } from "@/src/components/emphasis";
+import { Reveal } from "@/src/components/motion/reveal";
+import { Roll } from "@/src/components/motion/roll";
+import { ScrubWords } from "@/src/components/motion/scrub-words";
 
 type CtaBandProps = {
   eyebrow?: string;
+  /** Wrap one word in *asterisks* for italic serif emphasis. */
   title: string;
   description: string;
   primaryLabel: string;
   primaryHref: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  /** "navy" = ink band, "bronze" = light centred band (names kept for callers). */
   tone?: "navy" | "bronze";
 };
 
@@ -24,78 +30,80 @@ export function CtaBand({
   secondaryHref,
   tone = "navy",
 }: CtaBandProps) {
-  const inverse = tone === "navy";
-  const centered = tone === "bronze";
+  const dark = tone === "navy";
 
   return (
     <section
       className={cn(
         "relative overflow-hidden",
-        inverse ? "bg-brand-navy" : "bg-brand-bronze",
+        dark
+          ? "bg-ink"
+          : "from-sand to-paper border-line border-t bg-gradient-to-b",
       )}
     >
-      <div
-        className={cn(
-          "mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24",
-          centered
-            ? "items-center text-center"
-            : "lg:flex-row lg:items-center lg:justify-between",
-        )}
-      >
-        <div className={cn("max-w-3xl", centered && "mx-auto")}>
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-8 px-5 py-24 text-center sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+        <div className="max-w-4xl">
           {eyebrow ? (
-            <p
+            <Reveal
+              as="p"
               className={cn(
-                "font-heading mb-4 text-xs font-bold tracking-[0.16em] uppercase",
-                inverse ? "text-brand-gold" : "text-primary-foreground",
+                "label-mono mx-auto mb-5",
+                dark ? "text-brass" : "text-brass-deep",
               )}
             >
               {eyebrow}
-            </p>
+            </Reveal>
           ) : null}
-          <h2 className="font-heading text-primary-foreground text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            {title}
-          </h2>
-          <p
+          {/* Words light up from 25% to 100% opacity with scroll. */}
+          <ScrubWords
+            className={cn("type-h2", dark ? "text-sand" : "text-ink")}
+          >
+            {withEmphasis(title)}
+          </ScrubWords>
+          <Reveal
+            as="p"
             className={cn(
-              "text-primary-foreground/85 mt-4 max-w-2xl text-base leading-7 sm:text-lg",
-              centered && "mx-auto",
+              "mx-auto mt-6",
+              dark ? "text-mist" : "text-stone",
             )}
           >
             {description}
-          </p>
+          </Reveal>
         </div>
-        <div
-          className={cn(
-            "flex shrink-0 flex-col gap-3 sm:flex-row",
-            centered
-              ? "items-center justify-center"
-              : "lg:flex-col xl:flex-row",
-          )}
+        <Reveal
+          after={0.15}
+          className="flex flex-col items-center gap-3 sm:flex-row"
         >
           <Link
             className={cn(
-              "inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4",
-              centered
-                ? "bg-brand-navy text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-primary-foreground"
-                : "bg-card text-brand-navy hover:bg-brand-offwhite focus-visible:outline-primary-foreground",
+              "bg-brass text-ink inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-medium transition-colors hover:bg-[#c29b58] focus-visible:outline-2 focus-visible:outline-offset-4",
+              dark
+                ? "focus-visible:outline-brass"
+                : "focus-visible:outline-brass-deep",
             )}
+            data-magnetic
             href={primaryHref}
             prefetch={false}
           >
-            {primaryLabel}
+            <Roll>{primaryLabel}</Roll>
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
           {secondaryLabel && secondaryHref ? (
             <Link
-              className="border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground/10 focus-visible:outline-primary-foreground inline-flex min-h-12 items-center justify-center rounded-md border px-5 py-3 text-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+              className={cn(
+                "inline-flex min-h-12 items-center justify-center rounded-full border px-6 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4",
+                dark
+                  ? "border-sand/30 text-sand hover:bg-sand/10 focus-visible:outline-brass"
+                  : "border-ink/20 text-ink hover:bg-ink/5 focus-visible:outline-brass-deep",
+              )}
+              data-magnetic
               href={secondaryHref}
               prefetch={false}
             >
-              {secondaryLabel}
+              <Roll>{secondaryLabel}</Roll>
             </Link>
           ) : null}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

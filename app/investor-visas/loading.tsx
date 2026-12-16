@@ -2,7 +2,7 @@ export default function LoadingInvestorVisas() {
   return (
     <main
       aria-label="Loading investor visa information"
-      className="bg-brand-offwhite min-h-[70vh] flex-1"
+      className="bg-sand min-h-[70vh] flex-1"
       role="status"
     >
       <div className="mx-auto max-w-[1440px] animate-pulse px-5 py-12 sm:px-8 lg:px-10">

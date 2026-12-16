@@ -13,6 +13,8 @@ import {
   Warehouse,
 } from "lucide-react";
 
+import { SplitHeading } from "@/src/components/motion/split-heading";
+import { Reveal } from "@/src/components/motion/reveal";
 import { SiteFooter } from "@/src/components/site-footer";
 import { SiteHeader } from "@/src/components/site-header";
 import {
@@ -29,9 +31,10 @@ import { CommercialInquiryForm } from "./lead-form";
 import { CommercialMarketInsight, CommercialTrustStrip } from "./market-insight";
 import { CommercialPropertyCard } from "./property-card";
 import { parseCommercialFilters } from "./search-params";
+import { Roll } from "@/src/components/motion/roll";
 
 export const metadata: Metadata = {
-  title: "Commercial Real Estate | Business Broker World",
+  title: "Commercial Real Estate | Palmgate Business Advisors",
   description:
     "Explore commercial property opportunities and request information across Sarasota, Manatee, and Southwest Florida.",
 };
@@ -98,14 +101,14 @@ export default async function CommercialRealEstatePage(
   return (
     <>
       <SiteHeader />
-      <main className="bg-brand-offwhite flex-1 pb-16">
-        <section className="bg-secondary">
+      <main className="bg-sand flex-1 pb-16">
+        <section className="border-line bg-sand border-b">
           <div className="mx-auto max-w-[1440px] px-5 pt-7 pb-8 sm:px-8 sm:pt-10 sm:pb-10 lg:px-10">
-            <nav aria-label="Breadcrumb" className="text-brand-slate mb-7 text-sm">
+            <nav aria-label="Breadcrumb" className="text-stone mb-7 text-sm">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
                   <Link
-                    className="hover:text-brand-navy focus-visible:outline-brand-navy rounded-sm focus-visible:outline-2"
+                    className="hover:text-ink focus-visible:outline-brass-deep rounded-sm focus-visible:outline-2"
                     href="/"
                   >
                     Home
@@ -114,29 +117,29 @@ export default async function CommercialRealEstatePage(
                 <li aria-hidden="true">
                   <ChevronRight className="size-4" />
                 </li>
-                <li aria-current="page" className="text-brand-navy font-semibold">
+                <li aria-current="page" className="text-ink font-semibold">
                   Commercial Real Estate
                 </li>
               </ol>
             </nav>
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] lg:items-end">
               <div>
-                <p className="bg-card text-brand-bronze inline-flex items-center gap-2 rounded-sm px-3 py-2 text-[0.65rem] font-bold tracking-[0.14em] uppercase">
+                <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="bg-brand-gold size-2 rounded-full"
+                    className="bg-brass size-2 rounded-full"
                   />
                   Commercial property &amp; asset advisory
-                </p>
-                <h1 className="font-heading text-brand-navy mt-4 max-w-3xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
+                </Reveal>
+                <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-4 max-w-3xl">
                   Commercial Real Estate in Southwest Florida
-                </h1>
-                <p className="text-brand-slate mt-4 max-w-3xl text-sm leading-6 sm:text-base sm:leading-7">
+                </SplitHeading>
+                <Reveal after={0.45} as="p" className="text-stone mt-4 max-w-3xl text-sm leading-6 sm:text-base sm:leading-7">
                   Explore commercial property opportunities across Sarasota and
                   Manatee counties. Search public property summaries or share
                   your requirements for an advisor to follow up.
-                </p>
-                <p className="text-brand-slate mt-3 text-xs leading-5">
+                </Reveal>
+                <p className="text-stone mt-3 text-xs leading-5">
                   Property availability, transaction terms, and financing are
                   subject to verification and lender approval.
                 </p>
@@ -149,10 +152,10 @@ export default async function CommercialRealEstatePage(
                 {filters.query ? (
                   <input name="q" type="hidden" value={filters.query} />
                 ) : null}
-                <label className="text-brand-slate text-xs font-semibold">
+                <label className="text-stone text-xs font-semibold">
                   Property classification
                   <select
-                    className="border-input bg-card text-brand-navy mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
+                    className="border-input bg-card text-ink mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
                     defaultValue={filters.propertyType}
                     name="propertyType"
                   >
@@ -164,10 +167,10 @@ export default async function CommercialRealEstatePage(
                     ))}
                   </select>
                 </label>
-                <label className="text-brand-slate text-xs font-semibold">
+                <label className="text-stone text-xs font-semibold">
                   County / submarket
                   <select
-                    className="border-input bg-card text-brand-navy mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
+                    className="border-input bg-card text-ink mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
                     defaultValue={filters.area}
                     name="area"
                   >
@@ -177,10 +180,10 @@ export default async function CommercialRealEstatePage(
                     <option value="southwest-florida">Southwest Florida</option>
                   </select>
                 </label>
-                <label className="text-brand-slate text-xs font-semibold">
+                <label className="text-stone text-xs font-semibold">
                   Transaction type
                   <select
-                    className="border-input bg-card text-brand-navy mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
+                    className="border-input bg-card text-ink mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
                     defaultValue={filters.transaction}
                     name="transaction"
                   >
@@ -190,7 +193,7 @@ export default async function CommercialRealEstatePage(
                   </select>
                 </label>
                 <button
-                  className="bg-brand-navy text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-brand-bronze mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="bg-ink text-primary-foreground hover:bg-ink/90 focus-visible:outline-brass-deep mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                   type="submit"
                 >
                   Find properties
@@ -209,17 +212,17 @@ export default async function CommercialRealEstatePage(
         >
           <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-brand-bronze font-heading text-xs font-bold tracking-[0.16em] uppercase">
+              <p className="label-mono text-brass-deep">
                 Asset spectrum
               </p>
               <h2
-                className="font-heading text-brand-navy mt-2 text-3xl leading-tight font-semibold sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
                 id="commercial-categories-heading"
               >
                 Core Southwest Florida Commercial Categories
               </h2>
             </div>
-            <p className="text-brand-slate max-w-lg text-sm leading-6">
+            <p className="text-stone max-w-lg text-sm leading-6">
               Select an asset class to explore matching public summaries.
               Listings are subject to availability and verification.
             </p>
@@ -237,25 +240,25 @@ export default async function CommercialRealEstatePage(
                   <li key={category.value}>
                     <Link
                       aria-current={active ? "page" : undefined}
-                      className={`group flex h-full min-h-52 flex-col rounded-lg border p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${active ? "border-brand-gold bg-brand-offwhite" : "border-border bg-card hover:border-brand-bronze"}`}
+                      className={`group flex h-full min-h-52 flex-col rounded-lg border p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-deep ${active ? "border-brass bg-sand" : "border-border bg-card hover:border-brass"}`}
                       href={getCategoryHref(filters, category.value)}
                       prefetch={false}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <span className="bg-secondary text-brand-navy inline-flex size-10 items-center justify-center rounded-sm">
+                        <span className="bg-secondary text-ink inline-flex size-10 items-center justify-center rounded-sm">
                           <Icon aria-hidden="true" className="size-5" />
                         </span>
-                        <span className="text-brand-bronze text-xs font-bold">
+                        <span className="text-brass-deep text-xs font-bold">
                           {index + 1 < 10 ? `0${index + 1}` : index + 1}
                         </span>
                       </div>
-                      <h3 className="font-heading text-brand-navy mt-5 text-lg font-semibold">
+                      <h3 className="font-heading text-ink mt-5 text-lg">
                         {category.label}
                       </h3>
-                      <p className="text-brand-slate mt-2 text-sm leading-5">
+                      <p className="text-stone mt-2 text-sm leading-5">
                         {category.description}
                       </p>
-                      <span className="text-brand-bronze mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-sm font-semibold">
+                      <span className="text-brass-deep mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-sm font-semibold">
                         {active ? "Showing this category" : "Explore category"}
                         <ArrowRight
                           aria-hidden="true"
@@ -276,18 +279,18 @@ export default async function CommercialRealEstatePage(
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-brand-bronze font-heading text-xs font-bold tracking-[0.16em] uppercase">
+                <p className="label-mono text-brass-deep">
                   Confidential opportunities
                 </p>
                 <h2
-                  className="font-heading text-brand-navy mt-2 text-3xl leading-tight font-semibold sm:text-4xl"
+                  className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
                   id="featured-commercial-heading"
                 >
                   Commercial opportunities
                 </h2>
               </div>
               <a
-                className="text-brand-bronze focus-visible:outline-brand-navy inline-flex min-h-11 items-center gap-2 text-sm font-semibold focus-visible:outline-2"
+                className="text-brass-deep focus-visible:outline-brass-deep inline-flex min-h-11 items-center gap-2 text-sm font-semibold focus-visible:outline-2"
                 href="#commercial-inventory"
               >
                 View all opportunities
@@ -303,7 +306,7 @@ export default async function CommercialRealEstatePage(
                 ))}
               </ul>
             ) : (
-              <p className="border-border bg-brand-offwhite text-brand-slate rounded-lg border p-6 text-sm leading-6">
+              <p className="border-border bg-sand text-stone rounded-lg border p-6 text-sm leading-6">
                 No verified featured commercial properties are currently
                 available. Send an inquiry to discuss your search.
               </p>
@@ -324,38 +327,38 @@ export default async function CommercialRealEstatePage(
             <div className="px-5 sm:px-8 lg:px-10">
               <nav
                 aria-label="Breadcrumb"
-                className="text-brand-slate mb-5 text-xs"
+                className="text-stone mb-5 text-xs"
               >
                 <ol className="flex flex-wrap items-center gap-2">
                   <li>
-                    <Link className="hover:text-brand-navy" href="/commercial-real-estate">
+                    <Link className="hover:text-ink" href="/commercial-real-estate">
                       Commercial Real Estate
                     </Link>
                   </li>
                   <li aria-hidden="true">
                     <ChevronRight className="size-3.5" />
                   </li>
-                  <li className="text-brand-bronze font-semibold">
+                  <li className="text-brass-deep font-semibold">
                     Property opportunities
                   </li>
                 </ol>
               </nav>
-              <p className="text-brand-bronze font-heading text-xs font-bold tracking-[0.16em] uppercase">
+              <p className="label-mono text-brass-deep">
                 Property opportunities
               </p>
               <h2
-                className="font-heading text-brand-navy mt-2 text-3xl leading-tight font-semibold sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
                 id="commercial-inventory-heading"
               >
                 Commercial properties for sale &amp; lease
               </h2>
-              <p className="text-brand-slate mt-3 max-w-3xl text-sm leading-6">
+              <p className="text-stone mt-3 max-w-3xl text-sm leading-6">
                 Review public property summaries. Addresses, pricing, and
                 financial or operating details are withheld from public
                 listings and are not passed to client components.
               </p>
               {result.isPreview ? (
-                <p className="border-brand-gold bg-secondary text-brand-navy mt-4 rounded-sm border-l-2 px-3 py-2 text-xs font-semibold">
+                <p className="border-brass bg-secondary text-ink mt-4 rounded-sm border-l-2 px-3 py-2 text-xs font-semibold">
                   Design preview only — these illustrative cards are not
                   verified properties or current offerings.
                 </p>
@@ -379,15 +382,15 @@ export default async function CommercialRealEstatePage(
                       ))}
                     </ul>
                   ) : (
-                    <div className="border-border bg-brand-offwhite rounded-lg border p-8 text-center">
+                    <div className="border-border bg-sand rounded-lg border p-8 text-center">
                       <Factory
                         aria-hidden="true"
-                        className="text-brand-bronze mx-auto size-9"
+                        className="text-brass-deep mx-auto size-9"
                       />
-                      <h3 className="font-heading text-brand-navy mt-4 text-xl font-semibold">
+                      <h3 className="font-heading text-ink mt-4 text-xl">
                         No properties match those filters
                       </h3>
-                      <p className="text-brand-slate mt-2 text-sm leading-6">
+                      <p className="text-stone mt-2 text-sm leading-6">
                         Adjust your search or send an inquiry to discuss
                         properties that may meet your requirements.
                       </p>
@@ -409,21 +412,22 @@ export default async function CommercialRealEstatePage(
 
         <section className="mx-auto max-w-[1440px] px-5 pb-12 sm:px-8 lg:px-10">
           <div className="border-border bg-secondary flex flex-col gap-4 rounded-lg border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <p className="text-brand-slate flex items-start gap-2 text-xs leading-5">
+            <p className="text-stone flex items-start gap-2 text-xs leading-5">
               <ShieldCheck
                 aria-hidden="true"
-                className="text-brand-bronze mt-0.5 size-4 shrink-0"
+                className="text-brass-deep mt-0.5 size-4 shrink-0"
               />
               Property descriptions are informational, not appraisals or
               guarantees. Confirm property, zoning, financial, and legal
               information with qualified professionals.
             </p>
             <Link
-              className="border-border bg-card text-brand-navy hover:border-brand-navy focus-visible:outline-brand-navy inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+              data-magnetic
+              className="border-border bg-card text-ink hover:border-ink focus-visible:outline-brass-deep inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
               href="/contact"
               prefetch={false}
             >
-              Contact an advisor
+              <Roll>Contact an advisor</Roll>
               <ChevronRight aria-hidden="true" className="size-4" />
             </Link>
           </div>

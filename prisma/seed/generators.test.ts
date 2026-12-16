@@ -37,7 +37,7 @@ describe("seed generators", () => {
 
     expect(ids.size).toBe(rows.length);
     expect(slugs.size).toBe(rows.length);
-    expect([...ids][0]).toMatch(/^BBW-\d+$/);
+    expect([...ids][0]).toMatch(/^PGA-\d+$/);
   });
 
   it("keeps public-facing titles generic and free from address-like details", () => {

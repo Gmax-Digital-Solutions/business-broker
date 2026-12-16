@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import type { InvestorVisaActionState } from "@/src/features/investor-visas/types";
+import { sendLeadNotification } from "@/src/lib/lead-notifications";
 import { getPrismaClient } from "@/src/lib/prisma";
 
 const inquirySchema = z.object({
@@ -88,6 +89,17 @@ export async function submitInvestorVisaConsultation(
       message: "We couldn't submit your request. Please try again.",
     };
   }
+
+  await sendLeadNotification({
+    form: "Investor visa business inquiry",
+    fields: {
+      fullName: parsed.data.fullName,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      pathway: parsed.data.pathway,
+      businessPlan: parsed.data.businessPlan,
+    },
+  });
 
   return {
     status: "success",

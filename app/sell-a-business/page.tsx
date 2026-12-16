@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,13 +13,16 @@ import {
 import { CtaBand } from "@/src/components/cta-band";
 import { FaqAccordion } from "@/src/components/faq-accordion";
 import { SectionHeading } from "@/src/components/section-heading";
+import { SplitHeading } from "@/src/components/motion/split-heading";
+import { Reveal } from "@/src/components/motion/reveal";
 import { SiteFooter } from "@/src/components/site-footer";
 import { SiteHeader } from "@/src/components/site-header";
 import type { FaqItem } from "@/src/features/home/types";
 import { FullValuationForm, QuickValuationForm } from "./valuation-forms";
+import { Roll } from "@/src/components/motion/roll";
 
 export const metadata: Metadata = {
-  title: "Sell a Business | Business Broker World",
+  title: "Sell a Business | Palmgate Business Advisors",
   description:
     "Explore a confidential, informed approach to selling a business in Sarasota, Bradenton, and Southwest Florida.",
 };
@@ -156,62 +158,52 @@ export default function SellABusinessPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-brand-offwhite">
-        <section className="relative isolate overflow-hidden bg-brand-navy">
-          <Image
-            alt=""
-            className="object-cover object-center"
-            fill
-            priority
-            sizes="100vw"
-            src="/southwest-florida-waterfront.jpg"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/90 to-brand-navy/65"
-          />
-          <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(26rem,0.9fr)] lg:items-center lg:px-10 lg:py-24">
+      <main className="flex-1 bg-sand">
+        <section className="border-line bg-sand border-b">
+          <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(26rem,0.85fr)] lg:items-center lg:px-10">
             <div className="max-w-2xl">
-              <p className="font-heading text-brand-gold text-xs font-bold tracking-[0.16em] uppercase">
+              <Reveal after={0.3} as="p" className="label-mono text-brass-deep">
                 Seller advisory · Southwest Florida
-              </p>
-              <h1 className="font-heading text-primary-foreground mt-5 text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-                Plan your business sale with clarity.
-              </h1>
-              <p className="text-primary-foreground/85 mt-6 max-w-xl text-lg leading-8">
+              </Reveal>
+              <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-6">
+                Plan your business sale with <em className="italic">clarity</em>.
+              </SplitHeading>
+              <Reveal after={0.45} as="p" className="text-stone mt-6 max-w-xl text-lg leading-8">
                 Start with a confidential conversation about your goals,
                 business profile, and the factors that may shape a sale.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              </Reveal>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 focus-visible:outline-primary-foreground inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+                  data-magnetic
+                  className="bg-brass text-ink focus-visible:outline-brass-deep inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-center font-medium transition-colors hover:bg-[#c29b58] focus-visible:outline-2 focus-visible:outline-offset-4"
                   href="#valuation-request"
                 >
-                  Discuss a possible sale
+                  <Roll>Discuss a possible sale</Roll>
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link
-                  className="border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground/10 focus-visible:outline-primary-foreground inline-flex min-h-12 items-center justify-center rounded-md border px-5 py-3 text-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+                  data-magnetic
+                  className="border-ink/20 text-ink hover:bg-ink/5 focus-visible:outline-brass-deep inline-flex min-h-12 items-center justify-center rounded-full border px-6 text-center font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
                   href="/businesses-for-sale"
                 >
-                  Explore businesses for sale
+                  <Roll>Explore businesses for sale</Roll>
                 </Link>
               </div>
-              <p className="text-primary-foreground/70 mt-5 text-sm leading-6">
+              <p className="text-stone mt-6 text-sm leading-6">
                 Any preliminary valuation is an estimate, not a formal
                 appraisal, offer, or guarantee of sale price.
               </p>
             </div>
 
-            <div className="rounded-lg bg-card p-5 shadow-xl sm:p-7">
+            <div className="border-line bg-paper rounded-[14px] border p-6 shadow-[0_30px_60px_-40px_rgb(14_42_35/0.45)] sm:p-8">
               <div className="mb-5">
-                <p className="font-heading text-brand-bronze text-xs font-bold tracking-[0.14em] uppercase">
+                <p className="label-mono text-brass-deep">
                   Start with a few details
                 </p>
-                <h2 className="font-heading text-brand-navy mt-2 text-2xl font-semibold">
+                <h2 className="font-heading text-ink mt-2 text-2xl">
                   Request a valuation discussion
                 </h2>
-                <p className="text-brand-slate mt-2 text-sm leading-6">
+                <p className="text-stone mt-2 text-sm leading-6">
                   Share broad ranges only. We will not ask for financial
                   documents in this form.
                 </p>
@@ -234,13 +226,13 @@ export default function SellABusinessPage() {
                 className="border-border bg-card rounded-lg border p-5 sm:p-6"
                 key={step.number}
               >
-                <span className="font-heading text-brand-bronze text-sm font-bold tracking-widest">
+                <span className="font-heading text-brass-deep text-sm tracking-widest">
                   {step.number}
                 </span>
-                <h3 className="font-heading text-brand-navy mt-4 text-lg font-semibold">
+                <h3 className="font-heading text-ink mt-4 text-lg">
                   {step.title}
                 </h3>
-                <p className="text-brand-slate mt-3 text-sm leading-6">
+                <p className="text-stone mt-3 text-sm leading-6">
                   {step.description}
                 </p>
               </li>
@@ -257,12 +249,12 @@ export default function SellABusinessPage() {
               title="Selling on your own or with an advisor"
             />
             <div className="mt-10 overflow-hidden rounded-lg border border-border">
-              <div className="grid bg-brand-navy text-primary-foreground sm:grid-cols-3">
+              <div className="grid bg-ink text-primary-foreground sm:grid-cols-3">
                 <div className="hidden p-4 sm:block" />
-                <h3 className="font-heading p-4 text-lg font-semibold">
+                <h3 className="font-heading p-4 text-lg">
                   Owner-led
                 </h3>
-                <h3 className="font-heading border-primary-foreground/15 border-t p-4 text-lg font-semibold sm:border-t-0 sm:border-l">
+                <h3 className="font-heading border-primary-foreground/15 border-t p-4 text-lg sm:border-t-0 sm:border-l">
                   Advisor-supported
                 </h3>
               </div>
@@ -271,19 +263,19 @@ export default function SellABusinessPage() {
                   className="border-border grid border-t sm:grid-cols-3"
                   key={row.label}
                 >
-                  <h4 className="font-heading text-brand-navy bg-brand-offwhite p-4 text-sm font-semibold sm:text-base">
+                  <h4 className="font-heading text-ink bg-sand p-4 text-sm sm:text-base">
                     {row.label}
                   </h4>
-                  <p className="text-brand-slate p-4 text-sm leading-6">
+                  <p className="text-stone p-4 text-sm leading-6">
                     {row.owner}
                   </p>
-                  <p className="text-brand-slate border-border border-t p-4 text-sm leading-6 sm:border-t-0 sm:border-l">
+                  <p className="text-stone border-border border-t p-4 text-sm leading-6 sm:border-t-0 sm:border-l">
                     {row.advisor}
                   </p>
                 </div>
               ))}
             </div>
-            <p className="text-brand-slate mt-4 text-xs leading-5">
+            <p className="text-stone mt-4 text-xs leading-5">
               The scope of any advisory engagement is defined in a separate
               written agreement. This comparison is general information, not a
               promise of results.
@@ -291,7 +283,7 @@ export default function SellABusinessPage() {
           </div>
         </section>
 
-        <section className="bg-brand-navy">
+        <section className="bg-ink">
           <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
             <SectionHeading
               align="center"
@@ -310,9 +302,9 @@ export default function SellABusinessPage() {
                   >
                     <Icon
                       aria-hidden="true"
-                      className="text-brand-gold size-7"
+                      className="text-brass size-7"
                     />
-                    <h3 className="font-heading text-primary-foreground mt-4 text-xl font-semibold">
+                    <h3 className="font-heading text-primary-foreground mt-4 text-xl">
                       {practice.title}
                     </h3>
                     <p className="text-primary-foreground/75 mt-3 text-sm leading-6">
@@ -336,23 +328,24 @@ export default function SellABusinessPage() {
               eyebrow="Valuation framework"
               title="Understand the factors behind an estimate"
             />
-            <p className="text-brand-slate mt-5 leading-7">
+            <p className="text-stone mt-5 leading-7">
               Revenue alone does not determine value. Owner involvement,
               customer concentration, recurring income, assets, lease terms,
               growth, and transferability may all affect how a buyer evaluates
               an opportunity.
             </p>
-            <p className="text-brand-slate mt-4 text-sm leading-6">
+            <p className="text-stone mt-4 text-sm leading-6">
               A broker discussion is preliminary and depends on the accuracy and
               completeness of information provided. It is not a formal
               appraisal, fairness opinion, tax opinion, or guarantee of an offer
               or sale price.
             </p>
             <Link
-              className="bg-brand-navy text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-brand-bronze mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+              data-magnetic
+              className="bg-ink text-primary-foreground hover:bg-ink/90 focus-visible:outline-brass-deep mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 text-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
               href="#valuation-request"
             >
-              Share a business overview
+              <Roll>Share a business overview</Roll>
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
@@ -364,17 +357,17 @@ export default function SellABusinessPage() {
                   className="border-border bg-card flex gap-4 rounded-lg border p-5 sm:p-6"
                   key={approach.title}
                 >
-                  <span className="bg-brand-offwhite flex size-12 shrink-0 items-center justify-center rounded-md">
+                  <span className="bg-sand flex size-12 shrink-0 items-center justify-center rounded-md">
                     <Icon
                       aria-hidden="true"
-                      className="text-brand-bronze size-6"
+                      className="text-brass-deep size-6"
                     />
                   </span>
                   <div>
-                    <h3 className="font-heading text-brand-navy text-lg font-semibold">
+                    <h3 className="font-heading text-ink text-lg">
                       {approach.title}
                     </h3>
-                    <p className="text-brand-slate mt-2 text-sm leading-6">
+                    <p className="text-stone mt-2 text-sm leading-6">
                       {approach.description}
                     </p>
                   </div>
@@ -384,7 +377,7 @@ export default function SellABusinessPage() {
           </div>
         </section>
 
-        <section className="bg-brand-offwhite border-border border-y">
+        <section className="bg-sand border-border border-y">
           <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:px-10">
             <div className="lg:sticky lg:top-8">
               <SectionHeading
@@ -392,18 +385,18 @@ export default function SellABusinessPage() {
                 eyebrow="Start the conversation"
                 title="Tell us about your business"
               />
-              <ul className="text-brand-slate mt-6 space-y-3 text-sm leading-6">
+              <ul className="text-stone mt-6 space-y-3 text-sm leading-6">
                 <li className="flex gap-3">
                   <ShieldCheck
                     aria-hidden="true"
-                    className="text-brand-bronze mt-0.5 size-5 shrink-0"
+                    className="text-brass-deep mt-0.5 size-5 shrink-0"
                   />
                   Your information is used to respond to this inquiry.
                 </li>
                 <li className="flex gap-3">
                   <FileCheck2
                     aria-hidden="true"
-                    className="text-brand-bronze mt-0.5 size-5 shrink-0"
+                    className="text-brass-deep mt-0.5 size-5 shrink-0"
                   />
                   Do not attach financial statements or other sensitive files.
                 </li>

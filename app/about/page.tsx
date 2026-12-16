@@ -13,13 +13,15 @@ import {
 } from "lucide-react";
 
 import { CtaBand } from "@/src/components/cta-band";
+import { SplitHeading } from "@/src/components/motion/split-heading";
+import { Reveal } from "@/src/components/motion/reveal";
 import { SiteFooter } from "@/src/components/site-footer";
 import { SiteHeader } from "@/src/components/site-header";
 
 export const metadata: Metadata = {
-  title: "About | Business Broker World",
+  title: "About | Palmgate Business Advisors",
   description:
-    "Learn about Business Broker World's practical approach to business sales, acquisitions, and commercial real estate in Southwest Florida.",
+    "Learn about Palmgate Business Advisors's practical approach to business sales, acquisitions, and commercial real estate in Southwest Florida.",
 };
 
 const focusAreas = [
@@ -104,14 +106,14 @@ export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-brand-offwhite">
-        <section className="border-border bg-card border-b">
+      <main className="flex-1 bg-sand">
+        <section className="border-line bg-sand border-b">
           <div className="mx-auto max-w-[1440px] px-5 pt-7 pb-10 sm:px-8 sm:pt-10 sm:pb-12 lg:px-10 lg:pb-14">
-            <nav aria-label="Breadcrumb" className="text-brand-slate mb-7 text-sm">
+            <nav aria-label="Breadcrumb" className="text-stone mb-7 text-sm">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
                   <Link
-                    className="hover:text-brand-navy focus-visible:outline-brand-navy rounded-sm focus-visible:outline-2"
+                    className="hover:text-ink focus-visible:outline-brass-deep rounded-sm focus-visible:outline-2"
                     href="/"
                   >
                     Home
@@ -120,25 +122,25 @@ export default function AboutPage() {
                 <li aria-hidden="true">
                   <ChevronRight className="size-4" />
                 </li>
-                <li aria-current="page" className="text-brand-navy font-semibold">
+                <li aria-current="page" className="text-ink font-semibold">
                   About
                 </li>
               </ol>
             </nav>
 
             <div className="border-border border-b pb-8 sm:pb-10">
-              <p className="bg-secondary text-brand-bronze inline-flex items-center gap-2 rounded-sm px-3 py-2 text-[0.65rem] font-bold tracking-[0.14em] uppercase">
+              <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
                 Business and commercial advisory · Southwest Florida
-              </p>
-              <h1 className="font-heading text-brand-navy mt-5 max-w-5xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              </Reveal>
+              <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-5 max-w-5xl">
                 A thoughtful approach to important business decisions.
-              </h1>
-              <p className="text-brand-slate mt-5 max-w-3xl text-base leading-7 sm:text-lg sm:leading-8">
-                Business Broker World brings information about selling,
+              </SplitHeading>
+              <Reveal after={0.45} as="p" className="text-stone mt-5 max-w-3xl text-base leading-7 sm:text-lg sm:leading-8">
+                Palmgate Business Advisors brings information about selling,
                 acquiring, and commercial property into one place for owners and
                 buyers focused on Sarasota, Bradenton, Manatee County, and the
                 wider Southwest Florida region.
-              </p>
+              </Reveal>
             </div>
 
             <ul
@@ -151,20 +153,20 @@ export default function AboutPage() {
                 return (
                   <li key={area.title}>
                     <Link
-                      className="border-border bg-background hover:border-brand-navy focus-visible:outline-brand-navy group flex h-full flex-col rounded-lg border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
+                      className="border-border bg-background hover:border-ink focus-visible:outline-brass-deep group flex h-full flex-col rounded-lg border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
                       href={area.href}
                     >
                       <Icon
                         aria-hidden="true"
-                        className="text-brand-bronze size-5"
+                        className="text-brass-deep size-5"
                       />
-                      <span className="font-heading text-brand-navy mt-3 font-semibold">
+                      <span className="font-heading text-ink mt-3">
                         {area.title}
                       </span>
-                      <span className="text-brand-slate mt-2 text-sm leading-6">
+                      <span className="text-stone mt-2 text-sm leading-6">
                         {area.description}
                       </span>
-                      <span className="text-brand-bronze group-hover:text-brand-navy mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
+                      <span className="text-brass-deep group-hover:text-ink mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
                         {area.linkLabel}
                         <ArrowRight aria-hidden="true" className="size-4" />
                       </span>
@@ -181,29 +183,29 @@ export default function AboutPage() {
           className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-10 lg:py-20"
         >
           <div>
-            <p className="font-heading text-brand-bronze text-xs font-bold tracking-[0.16em] uppercase">
+            <p className="label-mono text-brass-deep">
               Our approach
             </p>
             <h2
-              className="font-heading text-brand-navy mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+              className="font-heading text-ink mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
               id="about-approach-heading"
             >
               Local context. Clear next steps.
             </h2>
-            <p className="text-brand-slate mt-5 leading-7">
+            <p className="text-stone mt-5 leading-7">
               A business transition or acquisition can involve financial,
               operational, and personal considerations. This site is designed
               to help owners and buyers understand common steps, compare
               available paths, and identify what they may want to review next.
             </p>
-            <p className="text-brand-slate mt-4 leading-7">
+            <p className="text-stone mt-4 leading-7">
               Every business and property is different. Information should be
               verified for the specific opportunity, and decisions should be
               made with appropriate legal, tax, accounting, and financial
               advice.
             </p>
             <div className="border-border bg-card mt-6 rounded-lg border p-5">
-              <p className="text-brand-navy text-sm leading-6">
+              <p className="text-ink text-sm leading-6">
                 We focus on useful information and a considered process rather
                 than promising a price, timeline, financing, or transaction
                 outcome.
@@ -219,7 +221,7 @@ export default function AboutPage() {
               sizes="(max-width: 1024px) 100vw, 46vw"
               src="/southwest-florida-waterfront.jpg"
             />
-            <figcaption className="text-primary-foreground absolute right-4 bottom-4 left-4 rounded-md border border-primary-foreground/20 bg-brand-navy/80 px-4 py-3 text-sm font-semibold">
+            <figcaption className="text-primary-foreground absolute right-4 bottom-4 left-4 rounded-md border border-primary-foreground/20 bg-ink/80 px-4 py-3 text-sm font-semibold">
               A regional perspective for Southwest Florida
             </figcaption>
           </figure>
@@ -231,16 +233,16 @@ export default function AboutPage() {
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-3xl">
-              <p className="font-heading text-brand-bronze text-xs font-bold tracking-[0.16em] uppercase">
+              <p className="label-mono text-brass-deep">
                 What guides the process
               </p>
               <h2
-                className="font-heading text-brand-navy mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+                className="font-heading text-ink mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
                 id="about-principles-heading"
               >
                 Practical principles for every conversation
               </h2>
-              <p className="text-brand-slate mt-4 leading-7">
+              <p className="text-stone mt-4 leading-7">
                 A clear scope and careful review help people ask better
                 questions before taking the next step.
               </p>
@@ -252,19 +254,19 @@ export default function AboutPage() {
 
                 return (
                   <li
-                    className="border-border bg-brand-offwhite rounded-lg border p-5 sm:p-6"
+                    className="border-border bg-sand rounded-lg border p-5 sm:p-6"
                     key={principle.title}
                   >
                     <span className="bg-card inline-flex size-10 items-center justify-center rounded-md">
                       <Icon
                         aria-hidden="true"
-                        className="text-brand-bronze size-5"
+                        className="text-brass-deep size-5"
                       />
                     </span>
-                    <h3 className="font-heading text-brand-navy mt-4 text-lg font-semibold">
+                    <h3 className="font-heading text-ink mt-4 text-lg">
                       {principle.title}
                     </h3>
-                    <p className="text-brand-slate mt-2 text-sm leading-6">
+                    <p className="text-stone mt-2 text-sm leading-6">
                       {principle.description}
                     </p>
                   </li>
@@ -272,7 +274,7 @@ export default function AboutPage() {
               })}
             </ul>
 
-            <p className="border-border text-brand-slate mt-6 border-l-2 pl-4 text-sm leading-6">
+            <p className="border-border text-stone mt-6 border-l-2 pl-4 text-sm leading-6">
               This concept site does not publish named advisor biographies,
               credentials, transaction history, or performance metrics because
               verified supporting information has not been provided.
@@ -286,17 +288,17 @@ export default function AboutPage() {
         >
           <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="font-heading text-brand-bronze text-xs font-bold tracking-[0.16em] uppercase">
+              <p className="label-mono text-brass-deep">
                 Regional focus
               </p>
               <h2
-                className="font-heading text-brand-navy mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+                className="font-heading text-ink mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
                 id="about-region-heading"
               >
                 Sarasota, Bradenton, and Southwest Florida
               </h2>
             </div>
-            <p className="text-brand-slate max-w-lg text-sm leading-6">
+            <p className="text-stone max-w-lg text-sm leading-6">
               The site focuses on business and commercial property decisions
               across Sarasota and Manatee counties and nearby Southwest Florida
               communities.
@@ -312,13 +314,13 @@ export default function AboutPage() {
                 <div className="flex items-center gap-3">
                   <MapPin
                     aria-hidden="true"
-                    className="text-brand-bronze size-5"
+                    className="text-brass-deep size-5"
                   />
-                  <h3 className="font-heading text-brand-navy text-lg font-semibold">
+                  <h3 className="font-heading text-ink text-lg">
                     {area.title}
                   </h3>
                 </div>
-                <p className="text-brand-slate mt-3 text-sm leading-6">
+                <p className="text-stone mt-3 text-sm leading-6">
                   {area.description}
                 </p>
               </li>
@@ -328,7 +330,7 @@ export default function AboutPage() {
 
         <CtaBand
           description="Explore the next steps for a potential sale or acquisition and decide what information you need."
-          eyebrow="Business Broker World"
+          eyebrow="Palmgate Business Advisors"
           primaryHref="/sell-a-business"
           primaryLabel="Consider a business sale"
           secondaryHref="/businesses-for-sale"
