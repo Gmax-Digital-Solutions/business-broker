@@ -37,10 +37,10 @@ export function CommercialMarketInsight() {
   return (
     <section className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[1.3fr_0.7fr] lg:px-10 lg:py-20">
       <div>
-        <p className="label-mono text-brass-deep">
+        <p className="eyebrow text-brass-deep">
           Market intelligence
         </p>
-        <h2 className="font-heading text-ink mt-3 max-w-3xl text-3xl leading-tight sm:text-4xl">
+        <h2 className="font-heading text-ink mt-3 max-w-3xl text-3xl leading-[1.1] sm:text-4xl">
           Evaluate a commercial opportunity with care
         </h2>
         <p className="text-stone mt-4 max-w-3xl text-sm leading-6">
@@ -92,7 +92,7 @@ export function CommercialMarketInsight() {
           />
         </div>
         <div className="p-5">
-          <p className="label-mono text-brass-deep flex items-center gap-2">
+          <p className="eyebrow text-brass-deep flex items-center gap-2">
             <MapPin aria-hidden="true" className="size-4" />
             Sarasota &amp; Manatee counties
           </p>

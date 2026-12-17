@@ -80,12 +80,12 @@ export function InvestorVisaConsultationForm() {
       id="investor-consultation"
     >
       <div>
-        <p className="label-mono text-brass-deep inline-flex items-center gap-2">
+        <p className="eyebrow text-brass-deep inline-flex items-center gap-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Cross-border business inquiry
         </p>
         <h2
-          className="font-heading text-ink mt-3 text-3xl leading-tight sm:text-4xl"
+          className="font-heading text-ink mt-3 text-3xl leading-[1.1] sm:text-4xl"
           id="investor-consultation-heading"
         >
           Start with your business goals

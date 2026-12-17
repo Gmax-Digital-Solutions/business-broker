@@ -82,7 +82,7 @@ export default function InvestorVisasPage() {
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(21rem,0.95fr)] lg:items-center lg:gap-12">
               <div>
-                <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
+                <Reveal after={0.3} as="p" className="eyebrow text-brass-deep inline-flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
                     className="bg-brass size-2 rounded-full"
@@ -179,11 +179,11 @@ export default function InvestorVisasPage() {
         >
           <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 General program information
               </p>
               <h2
-                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                 id="investor-pathways-heading"
               >
                 Investor and business visa categories
@@ -207,10 +207,10 @@ export default function InvestorVisasPage() {
         <section className="bg-card border-y border-border py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-3xl">
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Brokerage role
               </p>
-              <h2 className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl">
+              <h2 className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl">
                 Business transaction support—not immigration representation
               </h2>
               <p className="text-stone mt-3 text-sm leading-6">
@@ -260,7 +260,7 @@ export default function InvestorVisasPage() {
                 className="text-brass-deep mt-0.5 size-5 shrink-0"
               />
               <div>
-                <h2 className="font-heading text-ink text-xl">
+                <h2 className="font-heading text-ink text-xl leading-[1.1]">
                   Important legal and financing notice
                 </h2>
                 <p className="text-stone mt-2 text-sm leading-6">
@@ -287,11 +287,11 @@ export default function InvestorVisasPage() {
           aria-labelledby="official-resources-heading"
           className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-10"
         >
-          <p className="label-mono text-brass-deep">
+          <p className="eyebrow text-brass-deep">
             Official information
           </p>
           <h2
-            className="font-heading text-ink mt-2 text-2xl"
+            className="font-heading text-ink mt-2 text-2xl leading-[1.1]"
             id="official-resources-heading"
           >
             Check current program information with USCIS

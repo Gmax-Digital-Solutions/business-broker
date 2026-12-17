@@ -62,7 +62,7 @@ export function IrisReveal() {
           <div className="bg-ink/50 absolute inset-0" />
         </div>
         <p
-          className="type-display text-sand relative z-10 px-5 text-center italic"
+          className="type-display text-sand relative z-10 px-5 text-center"
           ref={lineRef}
         >
           Sarasota to Naples.

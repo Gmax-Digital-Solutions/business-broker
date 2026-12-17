@@ -129,7 +129,7 @@ export default function AboutPage() {
             </nav>
 
             <div className="border-border border-b pb-8 sm:pb-10">
-              <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
+              <Reveal after={0.3} as="p" className="eyebrow text-brass-deep inline-flex items-center gap-2.5">
                 Business and commercial advisory · Southwest Florida
               </Reveal>
               <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-5 max-w-5xl">
@@ -183,11 +183,11 @@ export default function AboutPage() {
           className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-10 lg:py-20"
         >
           <div>
-            <p className="label-mono text-brass-deep">
+            <p className="eyebrow text-brass-deep">
               Our approach
             </p>
             <h2
-              className="font-heading text-ink mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
+              className="font-heading text-ink mt-3 text-3xl leading-[1.1] sm:text-4xl"
               id="about-approach-heading"
             >
               Local context. Clear next steps.
@@ -233,11 +233,11 @@ export default function AboutPage() {
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-3xl">
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 What guides the process
               </p>
               <h2
-                className="font-heading text-ink mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
+                className="font-heading text-ink mt-3 text-3xl leading-[1.1] sm:text-4xl"
                 id="about-principles-heading"
               >
                 Practical principles for every conversation
@@ -288,11 +288,11 @@ export default function AboutPage() {
         >
           <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Regional focus
               </p>
               <h2
-                className="font-heading text-ink mt-3 text-3xl leading-tight tracking-tight sm:text-4xl"
+                className="font-heading text-ink mt-3 text-3xl leading-[1.1] sm:text-4xl"
                 id="about-region-heading"
               >
                 Sarasota, Bradenton, and Southwest Florida

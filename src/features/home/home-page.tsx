@@ -69,7 +69,7 @@ function Hero() {
       />
       <div className={`${container} pt-20 pb-10 sm:pt-28 lg:pt-36`}>
         <div className="max-w-5xl">
-          <Reveal after={0.35} as="p" className="label-mono text-brass">
+          <Reveal after={0.35} as="p" className="eyebrow text-brass">
             Southwest Florida · M&amp;A Advisory
           </Reveal>
           <SplitHeading as="h1" className="type-display text-sand mt-7" play="load">
@@ -265,7 +265,7 @@ function InvestorBand() {
         className={`${container} grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-end`}
       >
         <div>
-          <Reveal as="p" className="label-mono text-brass">
+          <Reveal as="p" className="eyebrow text-brass">
             Global inward investment
           </Reveal>
           <SplitHeading className="type-h2 text-sand mt-5 max-w-3xl">
@@ -372,20 +372,20 @@ function ClosingsSection() {
               key={closing.industry}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="label-mono text-stone">Sold</span>
+                <span className="eyebrow text-stone">Sold</span>
                 <SampleBadge label="Sample" />
               </div>
               <h3 className="type-h3 text-ink mt-6">{closing.industry}</h3>
               <p className="text-stone mt-2 text-sm">{closing.location}</p>
               <dl className="border-line mt-auto grid grid-cols-2 gap-3 border-t pt-5 text-sm">
                 <div className="mt-5">
-                  <dt className="label-mono text-stone">Days</dt>
-                  <dd className="type-h3 text-ink mt-1">
+                  <dt className="eyebrow text-stone">Days</dt>
+                  <dd className="type-h3 text-ink mt-1 font-sans">
                     <CountUp value={closing.daysToClose} />
                   </dd>
                 </div>
                 <div className="mt-5">
-                  <dt className="label-mono text-stone">Result</dt>
+                  <dt className="eyebrow text-stone">Result</dt>
                   <dd className="text-ink mt-1 font-medium">{closing.result}</dd>
                 </div>
               </dl>

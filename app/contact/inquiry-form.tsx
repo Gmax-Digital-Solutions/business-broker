@@ -79,12 +79,12 @@ export function ContactInquiryForm() {
       id="contact-inquiry"
     >
       <div className="border-border border-b pb-5">
-        <p className="label-mono text-brass-deep inline-flex items-center gap-2">
+        <p className="eyebrow text-brass-deep inline-flex items-center gap-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Contact inquiry
         </p>
         <h2
-          className="font-heading text-ink mt-3 text-2xl sm:text-3xl"
+          className="font-heading text-ink mt-3 text-2xl sm:text-3xl leading-[1.1]"
           id="contact-inquiry-heading"
         >
           Tell us what you are exploring

@@ -83,12 +83,12 @@ export function FranchiseStrategyForm() {
       id="franchise-strategy"
     >
       <div className="flex flex-col justify-center">
-        <p className="label-mono text-brass inline-flex items-center gap-2">
+        <p className="eyebrow text-brass inline-flex items-center gap-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Franchise strategy request
         </p>
         <h2
-          className="font-heading mt-3 text-3xl leading-tight sm:text-4xl"
+          className="font-heading mt-3 text-3xl leading-[1.1] sm:text-4xl"
           id="franchise-strategy-heading"
         >
           Plan your next conversation

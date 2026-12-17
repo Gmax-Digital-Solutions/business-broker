@@ -65,7 +65,7 @@ export default function ContactPage() {
 
             <div className="grid gap-6 border-b border-border pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.65fr)] lg:items-end lg:gap-10">
               <div>
-                <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
+                <Reveal after={0.3} as="p" className="eyebrow text-brass-deep inline-flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
                     className="bg-brass size-2 rounded-full"
@@ -107,11 +107,11 @@ export default function ContactPage() {
               aria-labelledby="contact-guidance-heading"
               className="border-border bg-card rounded-lg border p-5 sm:p-6"
             >
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Before you send
               </p>
               <h2
-                className="font-heading text-ink mt-3 text-2xl"
+                className="font-heading text-ink mt-3 text-2xl leading-[1.1]"
                 id="contact-guidance-heading"
               >
                 A useful first step
@@ -168,7 +168,7 @@ export default function ContactPage() {
               className="border-border bg-background rounded-lg border p-5 sm:p-6"
             >
               <h2
-                className="font-heading text-ink text-lg"
+                className="font-heading text-ink text-lg leading-[1.1]"
                 id="contact-resources-heading"
               >
                 Looking for a specific next step?

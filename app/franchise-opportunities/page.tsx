@@ -95,7 +95,7 @@ export default async function FranchiseOpportunitiesPage(props: {
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] lg:items-end">
               <div>
-                <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
+                <Reveal after={0.3} as="p" className="eyebrow text-brass-deep inline-flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
                     className="bg-brass size-2 rounded-full"
@@ -131,10 +131,10 @@ export default async function FranchiseOpportunitiesPage(props: {
               </div>
 
               <div className="border-border bg-card rounded-lg border p-5 sm:p-6">
-                <p className="label-mono text-brass-deep">
+                <p className="eyebrow text-brass-deep">
                   Start with a clear picture
                 </p>
-                <h2 className="font-heading text-ink mt-2 text-xl">
+                <h2 className="font-heading text-ink mt-2 text-xl leading-[1.1]">
                   Match a pathway to your plans
                 </h2>
                 <ul className="mt-4 space-y-3">
@@ -191,11 +191,11 @@ export default async function FranchiseOpportunitiesPage(props: {
         >
           <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Explore your options
               </p>
               <h2
-                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                 id="franchise-pathways-heading"
               >
                 Six pathways into franchising
@@ -258,11 +258,11 @@ export default async function FranchiseOpportunitiesPage(props: {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="label-mono text-brass-deep">
+                <p className="eyebrow text-brass-deep">
                   Public opportunity summaries
                 </p>
                 <h2
-                  className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                  className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                   id="featured-franchise-heading"
                 >
                   Explore franchise opportunities
@@ -309,11 +309,11 @@ export default async function FranchiseOpportunitiesPage(props: {
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="px-5 sm:px-8 lg:px-10">
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Current opportunities
               </p>
               <h2
-                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                 id="franchise-opportunities-heading"
               >
                 Franchise opportunities to explore

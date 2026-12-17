@@ -84,7 +84,7 @@ export function ProcessStage({ steps }: { steps: ProcessStep[] }) {
           <ol className="relative min-h-[16rem]">
             {steps.map((step) => (
               <li className="absolute inset-0" data-step key={step.number}>
-                <p className="label-mono text-brass-deep">Step {step.number}</p>
+                <p className="eyebrow text-brass-deep">Step {step.number}</p>
                 <h3 className="type-h2 text-ink mt-4">{step.title}</h3>
                 <p className="text-stone mt-5 text-lg">{step.description}</p>
               </li>

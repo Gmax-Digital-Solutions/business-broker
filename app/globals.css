@@ -9,12 +9,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Font tokens. next/font sets --font-newsreader / --font-hanken /
-     --font-plex-mono on <html>; these map them to the public token names. */
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-heading: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Font tokens. next/font sets --font-manrope / --font-space-grotesk on
+     <html>; these map them to the public token names. */
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Palmgate palette */
   --color-ink: var(--ink);
@@ -68,9 +67,9 @@
 
 :root {
   /* Public font tokens (also usable outside Tailwind). */
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Easing tokens */
   --eo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -130,6 +129,8 @@
   }
   html {
     @apply font-sans;
+    /* Neither font has an italic: never let the browser fake one. */
+    font-synthesis-style: none;
     scroll-padding-top: 6rem;
   }
   body {
@@ -141,8 +142,8 @@
     max-width: 62ch;
   }
   .font-heading {
-    font-weight: 400;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   ::selection {
     background: var(--brass);
@@ -152,59 +153,66 @@
 
 /* ---------- Type scale ---------- */
 @utility type-display {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: clamp(48px, 7.2vw, 112px);
-  font-variation-settings: "opsz" 72;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-/* Inner-page h1s share the h1 scale. */
+/* Inner-page h1s: lower max than the home hero, as they sit in narrower columns. */
 @utility type-display-sm {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(48px, 7.2vw, 112px);
-  font-variation-settings: "opsz" 72;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(48px, 7.2vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 @utility type-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: clamp(36px, 4.6vw, 72px);
-  font-variation-settings: "opsz" 72;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 @utility type-h3 {
-  font-family: var(--font-display);
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: clamp(22px, 2vw, 30px);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
+/* Stat numbers use the body font with fixed-width digits. */
 @utility type-stat {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: clamp(40px, 5vw, 80px);
-  font-variation-settings: "opsz" 72;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
-/* Labels / eyebrows */
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-weight: 500;
+/* Labels / eyebrows / tags */
+@utility eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-size: 12px;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* Emphasis word in a heading: same font and weight, set apart by color only.
+   Brass on ink surfaces (headings there are text-sand), brass-deep on light. */
+@utility accent-word {
+  color: var(--brass-deep);
+  font-style: normal;
+  .text-sand & {
+    color: var(--brass);
+  }
 }
 
 /* Hide the demo banner before first paint once a visitor has dismissed it. */

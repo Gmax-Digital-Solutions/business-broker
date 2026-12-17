@@ -124,7 +124,7 @@ export default async function CommercialRealEstatePage(
             </nav>
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] lg:items-end">
               <div>
-                <Reveal after={0.3} as="p" className="label-mono text-brass-deep inline-flex items-center gap-2.5">
+                <Reveal after={0.3} as="p" className="eyebrow text-brass-deep inline-flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
                     className="bg-brass size-2 rounded-full"
@@ -212,11 +212,11 @@ export default async function CommercialRealEstatePage(
         >
           <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Asset spectrum
               </p>
               <h2
-                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                 id="commercial-categories-heading"
               >
                 Core Southwest Florida Commercial Categories
@@ -279,11 +279,11 @@ export default async function CommercialRealEstatePage(
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="label-mono text-brass-deep">
+                <p className="eyebrow text-brass-deep">
                   Confidential opportunities
                 </p>
                 <h2
-                  className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                  className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                   id="featured-commercial-heading"
                 >
                   Commercial opportunities
@@ -343,11 +343,11 @@ export default async function CommercialRealEstatePage(
                   </li>
                 </ol>
               </nav>
-              <p className="label-mono text-brass-deep">
+              <p className="eyebrow text-brass-deep">
                 Property opportunities
               </p>
               <h2
-                className="font-heading text-ink mt-2 text-3xl leading-tight sm:text-4xl"
+                className="font-heading text-ink mt-2 text-3xl leading-[1.1] sm:text-4xl"
                 id="commercial-inventory-heading"
               >
                 Commercial properties for sale &amp; lease

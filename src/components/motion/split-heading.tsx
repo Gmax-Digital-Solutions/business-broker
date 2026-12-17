@@ -54,6 +54,9 @@ export function SplitHeading({
       autoSplit: true,
       onSplit(self) {
         animation?.scrollTrigger?.kill();
+        // Space Grotesk descenders hang below the tight line box; extend the
+        // masks so they aren't clipped (the margin keeps layout unchanged).
+        gsap.set(self.masks, { paddingBottom: "0.1em", marginBottom: "-0.1em" });
         animation = gsap.from(self.words, {
           yPercent: 115,
           duration: 1.1,

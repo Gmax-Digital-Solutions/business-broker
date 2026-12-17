@@ -42,12 +42,12 @@ export function CommercialPropertyCard({
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
           {featured ? (
-            <span className="label-mono bg-ink/75 text-sand rounded-full px-2.5 py-1 backdrop-blur">
+            <span className="eyebrow bg-ink/75 text-sand rounded-full px-2.5 py-1 backdrop-blur">
               Featured
             </span>
           ) : null}
           {property.illustrative ? (
-            <span className="label-mono bg-paper/90 text-brass-deep rounded-full px-2.5 py-1">
+            <span className="eyebrow bg-paper/90 text-brass-deep rounded-full px-2.5 py-1">
               Illustrative preview
             </span>
           ) : null}
@@ -55,7 +55,7 @@ export function CommercialPropertyCard({
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="label-mono text-stone inline-flex items-center gap-1.5 truncate">
+          <p className="eyebrow text-stone inline-flex items-center gap-1.5 truncate">
             <Building2 aria-hidden="true" className="size-3.5" />
             {propertyType?.label ?? "Commercial property"}
           </p>

@@ -226,7 +226,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
                   hidden={openMenu !== menu.id}
                   id={`${menu.id}-menu`}
                 >
-                  <p className="label-mono text-brass-deep">{menu.label}</p>
+                  <p className="eyebrow text-brass-deep">{menu.label}</p>
                   <p className="font-heading text-ink mt-2 text-2xl leading-tight">
                     {menu.description}
                   </p>
@@ -318,7 +318,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
             </Link>
             {menus.map((menu) => (
               <section className="border-line border-b py-4" key={menu.id}>
-                <h2 className="label-mono text-brass-deep mb-2">
+                <h2 className="eyebrow text-brass-deep mb-2">
                   {menu.label}
                 </h2>
                 <ul className="space-y-1">

@@ -108,7 +108,7 @@ export default async function BusinessesForSalePage(
                     aria-hidden="true"
                     className="text-brass-deep mx-auto size-9"
                   />
-                  <h2 className="font-heading text-ink mt-4 text-xl">
+                  <h2 className="font-heading text-ink mt-4 text-xl leading-[1.1]">
                     No opportunities match those filters
                   </h2>
                   <p className="text-stone mt-2 text-sm leading-6">

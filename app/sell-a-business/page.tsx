@@ -162,11 +162,11 @@ export default function SellABusinessPage() {
         <section className="border-line bg-sand border-b">
           <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(26rem,0.85fr)] lg:items-center lg:px-10">
             <div className="max-w-2xl">
-              <Reveal after={0.3} as="p" className="label-mono text-brass-deep">
+              <Reveal after={0.3} as="p" className="eyebrow text-brass-deep">
                 Seller advisory · Southwest Florida
               </Reveal>
               <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-6">
-                Plan your business sale with <em className="italic">clarity</em>.
+                Plan your business sale with <em className="accent-word">clarity</em>.
               </SplitHeading>
               <Reveal after={0.45} as="p" className="text-stone mt-6 max-w-xl text-lg leading-8">
                 Start with a confidential conversation about your goals,
@@ -197,10 +197,10 @@ export default function SellABusinessPage() {
 
             <div className="border-line bg-paper rounded-[14px] border p-6 shadow-[0_30px_60px_-40px_rgb(14_42_35/0.45)] sm:p-8">
               <div className="mb-5">
-                <p className="label-mono text-brass-deep">
+                <p className="eyebrow text-brass-deep">
                   Start with a few details
                 </p>
-                <h2 className="font-heading text-ink mt-2 text-2xl">
+                <h2 className="font-heading text-ink mt-2 text-2xl leading-[1.1]">
                   Request a valuation discussion
                 </h2>
                 <p className="text-stone mt-2 text-sm leading-6">

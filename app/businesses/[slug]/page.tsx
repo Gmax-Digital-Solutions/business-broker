@@ -96,12 +96,12 @@ export default async function BusinessListingDetailPage(
 
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <SampleBadge className="min-h-7" />
-            <span className="label-mono bg-ink text-primary-foreground inline-flex min-h-7 items-center gap-1.5 rounded-full border-l-2 border-brass px-2.5">
+            <span className="eyebrow bg-ink text-primary-foreground inline-flex min-h-7 items-center gap-1.5 rounded-full border-l-2 border-brass px-2.5">
               <LockKeyhole aria-hidden="true" className="size-3.5" />
               Confidential opportunity
             </span>
             {listing.credentials ? (
-              <span className="label-mono border-border bg-card text-ink inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5">
+              <span className="eyebrow border-border bg-card text-ink inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5">
                 <BadgeCheck
                   aria-hidden="true"
                   className="text-brass-deep size-3.5"
@@ -152,10 +152,10 @@ export default async function BusinessListingDetailPage(
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(14_42_35/0.55)_0%,rgb(14_42_35/0.92)_100%)]" />
                   </div>
                   <div className="relative flex items-center justify-between gap-4">
-                    <span className="label-mono text-brass">
+                    <span className="eyebrow text-brass">
                       {listing.category}
                     </span>
-                    <span className="label-mono border-primary-foreground/30 bg-ink/70 inline-flex items-center gap-1.5 rounded-full border px-2 py-1">
+                    <span className="eyebrow border-primary-foreground/30 bg-ink/70 inline-flex items-center gap-1.5 rounded-full border px-2 py-1">
                       <LockKeyhole aria-hidden="true" className="size-3" />
                       NDA required
                     </span>
@@ -166,7 +166,7 @@ export default async function BusinessListingDetailPage(
                       className="text-brass mb-5 size-14"
                       strokeWidth={1.3}
                     />
-                    <h2 className="font-heading text-2xl sm:text-3xl">
+                    <h2 className="font-heading text-2xl sm:text-3xl leading-[1.1]">
                       A closer look, shared with discretion.
                     </h2>
                     <p className="text-primary-foreground/75 mt-3 max-w-xl text-sm leading-6">
@@ -208,7 +208,7 @@ export default async function BusinessListingDetailPage(
               </section>
 
               <section className="border-line bg-paper rounded-[14px] border p-6 sm:p-8">
-                <p className="label-mono text-brass-deep">
+                <p className="eyebrow text-brass-deep">
                   Public opportunity profile
                 </p>
                 <div>
@@ -244,7 +244,7 @@ export default async function BusinessListingDetailPage(
                     className="text-brass-deep mt-0.5 size-5 shrink-0"
                   />
                   <div>
-                    <h2 className="font-heading text-ink text-lg">
+                    <h2 className="font-heading text-ink text-lg leading-[1.1]">
                       Financial and identifying details are withheld
                     </h2>
                     <p className="text-stone mt-2 text-sm leading-6">
@@ -270,7 +270,7 @@ export default async function BusinessListingDetailPage(
               className="min-w-0 lg:sticky lg:top-24 lg:row-span-2 lg:self-start"
             >
               <div className="border-line bg-paper rounded-[14px] border p-6 sm:p-7">
-                <p className="label-mono text-brass-deep">At a glance</p>
+                <p className="eyebrow text-brass-deep">At a glance</p>
                 <dl className="divide-line mt-4 divide-y">
                   {[
                     { label: "Industry", value: listing.category },
@@ -282,7 +282,7 @@ export default async function BusinessListingDetailPage(
                       className="flex items-baseline justify-between gap-4 py-3.5"
                       key={item.label}
                     >
-                      <dt className="label-mono text-stone">
+                      <dt className="eyebrow text-stone">
                         {item.label}
                       </dt>
                       <dd className="text-ink text-right text-[0.95rem] font-medium">
@@ -313,11 +313,11 @@ export default async function BusinessListingDetailPage(
           <section aria-labelledby="related-listings-title" className="mt-14">
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="label-mono text-brass-deep">
+                <p className="eyebrow text-brass-deep">
                   Listing intermediary
                 </p>
                 <h2
-                  className="font-heading text-ink mt-2 text-2xl sm:text-3xl"
+                  className="font-heading text-ink mt-2 text-2xl sm:text-3xl leading-[1.1]"
                   id="related-listings-title"
                 >
                   Similar businesses for sale

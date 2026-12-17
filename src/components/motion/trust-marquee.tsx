@@ -92,7 +92,7 @@ export function TrustMarquee({ items }: { items: StatItem[] }) {
                     <span className="type-stat text-sand whitespace-nowrap">
                       {item.value}
                     </span>
-                    <span className="label-mono text-mist whitespace-nowrap">
+                    <span className="eyebrow text-mist whitespace-nowrap">
                       {item.label}
                     </span>
                   </div>

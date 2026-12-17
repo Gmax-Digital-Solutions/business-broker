@@ -19,12 +19,12 @@ export function Wordmark({
   return (
     <span className={`flex flex-col leading-none ${className}`}>
       <span
-        className={`font-heading text-[1.7rem] leading-none tracking-[-0.01em] transition-colors ${nameColor}`}
+        className={`font-heading text-[1.5rem] sm:text-[1.7rem] leading-none font-bold tracking-tight transition-colors ${nameColor}`}
       >
         {FIRM_SHORT_NAME}
       </span>{" "}
       <span
-        className={`mt-1 font-mono text-[10px] font-medium tracking-[0.22em] uppercase transition-colors ${suffixColor} ${compact ? "hidden sm:block" : ""}`}
+        className={`eyebrow mt-1 transition-colors ${suffixColor} ${compact ? "hidden sm:block" : ""}`}
       >
         {FIRM_NAME_SUFFIX}
       </span>

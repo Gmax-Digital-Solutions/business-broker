@@ -29,7 +29,7 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
         </blockquote>
         <figcaption className="mt-8">
           <p className="text-ink font-medium">{current.name}</p>
-          <p className="label-mono text-stone mt-1.5">
+          <p className="eyebrow text-stone mt-1.5">
             {current.title} · {current.organization}
           </p>
         </figcaption>
@@ -43,7 +43,7 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
         </button>
-        <p className="label-mono text-stone tabular-nums">
+        <p className="eyebrow text-stone tabular-nums">
           {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </p>
         <button

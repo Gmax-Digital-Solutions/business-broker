@@ -110,7 +110,7 @@ function setUpCursor() {
   disc.className =
     "absolute inset-0 flex items-center justify-center rounded-full border-solid";
   const label = document.createElement("span");
-  label.className = "label-mono text-ink opacity-0";
+  label.className = "eyebrow text-ink opacity-0";
   label.textContent = "View";
   disc.appendChild(label);
   cursor.appendChild(disc);

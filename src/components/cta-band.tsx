@@ -9,7 +9,7 @@ import { ScrubWords } from "@/src/components/motion/scrub-words";
 
 type CtaBandProps = {
   eyebrow?: string;
-  /** Wrap one word in *asterisks* for italic serif emphasis. */
+  /** Wrap one word in *asterisks* to color it brass. */
   title: string;
   description: string;
   primaryLabel: string;
@@ -47,7 +47,7 @@ export function CtaBand({
             <Reveal
               as="p"
               className={cn(
-                "label-mono mx-auto mb-5",
+                "eyebrow mx-auto mb-5",
                 dark ? "text-brass" : "text-brass-deep",
               )}
             >

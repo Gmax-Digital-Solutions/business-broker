@@ -80,7 +80,7 @@ export function SiteFooter() {
           >
             {footerColumns.map((column) => (
               <div key={column.title}>
-                <h2 className="label-mono text-brass">{column.title}</h2>
+                <h2 className="eyebrow text-brass">{column.title}</h2>
                 <ul className="mt-4 space-y-1">
                   {column.links.map((link) => (
                     <li key={link.href + link.label}>
@@ -93,7 +93,7 @@ export function SiteFooter() {
               </div>
             ))}
             <div>
-              <h2 className="label-mono text-brass">Contact</h2>
+              <h2 className="eyebrow text-brass">Contact</h2>
               <address className="mt-4 space-y-1 not-italic">
                 <p className="text-mist flex min-h-11 items-center text-[0.95rem] sm:min-h-9">
                   {DEMO_CONTACT.location}

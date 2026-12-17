@@ -18,7 +18,7 @@ export function SampleBadge({
 
   return (
     <span
-      className={`label-mono inline-flex items-center rounded-full border px-2.5 py-1 ${toneClass} ${className}`}
+      className={`eyebrow inline-flex items-center rounded-full border px-2.5 py-1 ${toneClass} ${className}`}
     >
       {label}
     </span>

@@ -53,7 +53,7 @@ function FilterPanel({ idPrefix }: { idPrefix: string }) {
   return (
     <div className="border-border bg-card space-y-5 rounded-lg border p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg">
+        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg leading-[1.1]">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Refine opportunities
         </h2>

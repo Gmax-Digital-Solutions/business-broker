@@ -87,7 +87,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
   return (
     <div className="border-border bg-card space-y-6 rounded-lg border p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg">
+        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg leading-[1.1]">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Filters
         </h2>
@@ -101,7 +101,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </div>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="label-mono text-ink mb-3">
+        <legend className="eyebrow text-ink mb-3">
           Industry sector
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -130,7 +130,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="label-mono text-ink mb-2">
+        <legend className="eyebrow text-ink mb-2">
           Asking price
         </legend>
         <div className="grid grid-cols-2 gap-3">
@@ -166,7 +166,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="label-mono text-ink mb-2">
+        <legend className="eyebrow text-ink mb-2">
           Minimum annual cash flow
         </legend>
         <select
@@ -192,7 +192,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="label-mono text-ink mb-2">
+        <legend className="eyebrow text-ink mb-2">
           Sub-market / county
         </legend>
         <div className="space-y-1">
@@ -219,7 +219,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="label-mono text-ink mb-2">
+        <legend className="eyebrow text-ink mb-2">
           Financing & attributes
         </legend>
         <div className="space-y-1">

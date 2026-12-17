@@ -62,11 +62,11 @@ export function ListingSearchAlertForm({
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="label-mono text-brass inline-flex items-center gap-2">
+          <p className="eyebrow text-brass inline-flex items-center gap-2">
             <BellRing aria-hidden="true" className="size-4" />
             Buyer network
           </p>
-          <h2 className="font-heading mt-3 text-2xl sm:text-3xl">
+          <h2 className="font-heading mt-3 text-2xl sm:text-3xl leading-[1.1]">
             Save your search criteria
           </h2>
           <p className="text-primary-foreground/80 mt-2 text-sm leading-6">
@@ -203,11 +203,11 @@ export function BuyerCriteriaForm({
       id="buyer-criteria"
     >
       <div className="flex flex-col justify-center">
-        <p className="label-mono bg-sand text-brass-deep inline-flex w-fit items-center gap-2 rounded-full px-3 py-2">
+        <p className="eyebrow bg-sand text-brass-deep inline-flex w-fit items-center gap-2 rounded-full px-3 py-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Confidential buyer mandate
         </p>
-        <h2 className="font-heading text-ink mt-4 text-3xl leading-tight sm:text-4xl">
+        <h2 className="font-heading text-ink mt-4 text-3xl leading-[1.1] sm:text-4xl">
           Tell us what you’re looking for.
         </h2>
         <p className="text-stone mt-4 text-sm leading-6">

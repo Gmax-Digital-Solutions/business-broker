@@ -40,7 +40,7 @@ export function ListingCard({ listing, eager = false }: ListingCardProps) {
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="label-mono text-stone truncate">{listing.category}</p>
+          <p className="eyebrow text-stone truncate">{listing.category}</p>
           <SampleBadge />
         </div>
         <h3 className="font-heading text-ink mt-4 text-[1.75rem] leading-[1.1]">
@@ -55,7 +55,7 @@ export function ListingCard({ listing, eager = false }: ListingCardProps) {
         <dl className="border-line mt-6 grid grid-cols-3 gap-3 border-t pt-5">
           {figures.map((figure) => (
             <div key={figure.label}>
-              <dt className="label-mono text-stone">
+              <dt className="eyebrow text-stone">
                 {figure.label}
               </dt>
               <dd className="text-ink mt-1.5 text-lg font-medium tabular-nums">

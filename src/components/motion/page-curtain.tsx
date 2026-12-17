@@ -53,9 +53,8 @@ export function PageCurtain() {
       ref={panelRef}
     >
       <span
-        className="font-heading text-sand text-[clamp(56px,9vw,128px)] leading-none opacity-0"
+        className="font-heading text-sand text-[clamp(56px,9vw,128px)] leading-none font-bold tracking-tight opacity-0"
         ref={wordRef}
-        style={{ fontVariationSettings: '"opsz" 72' }}
       >
         Palmgate
       </span>

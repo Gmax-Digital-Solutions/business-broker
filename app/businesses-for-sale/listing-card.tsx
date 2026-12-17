@@ -26,17 +26,17 @@ export function ListingCard({
           sizes="(min-width: 1440px) 360px, (min-width: 1280px) 26vw, (min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
           src={getSampleImage(listing.category, listing.slug)}
         />
-        <span className="label-mono bg-ink/75 text-sand absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 backdrop-blur">
+        <span className="eyebrow bg-ink/75 text-sand absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 backdrop-blur">
           <LockKeyhole aria-hidden="true" className="size-3" />
           NDA required
         </span>
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="label-mono text-stone truncate">{listing.category}</p>
+          <p className="eyebrow text-stone truncate">{listing.category}</p>
           <SampleBadge />
         </div>
-        <h2 className="font-heading text-ink mt-4 line-clamp-2 text-[1.6rem] leading-[1.12]">
+        <h2 className="font-heading text-ink mt-4 line-clamp-2 text-[1.6rem] leading-[1.1]">
           {listing.title}
         </h2>
         <p className="text-stone mt-3 text-sm leading-6">

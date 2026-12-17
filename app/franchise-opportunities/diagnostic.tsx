@@ -51,7 +51,7 @@ export function FranchiseDiagnostic() {
   const recommendationHref = `/franchise-opportunities?pathway=${recommended}#franchise-opportunities`;
 
   const stepNumber =
-    "font-heading text-brass-deep text-[2rem] leading-none tabular-nums";
+    "text-brass-deep text-[2rem] leading-none font-semibold tabular-nums";
   const stepLabel = "text-ink mt-3 block text-[0.95rem] font-medium";
 
   return (
@@ -62,7 +62,7 @@ export function FranchiseDiagnostic() {
       id="franchise-diagnostic"
     >
       <div className="border-line border-b p-6 sm:p-8">
-        <p className="label-mono text-brass-deep inline-flex items-center gap-2">
+        <p className="eyebrow text-brass-deep inline-flex items-center gap-2">
           <Compass aria-hidden="true" className="size-4" />
           Find your starting point
         </p>
@@ -70,7 +70,7 @@ export function FranchiseDiagnostic() {
           className="type-h2 text-ink mt-4 max-w-2xl"
           id="franchise-diagnostic-heading"
         >
-          A pathway that starts with your <em className="italic">goals</em>.
+          A pathway that starts with your <em className="accent-word">goals</em>.
         </h2>
         <p className="text-stone mt-4 max-w-2xl text-sm leading-6">
           Answer a few questions for a discussion prompt—not a recommendation
@@ -154,12 +154,12 @@ export function FranchiseDiagnostic() {
           <div className="flex gap-5">
             <span
               aria-hidden="true"
-              className="font-heading text-brass text-[2rem] leading-none tabular-nums"
+              className="text-brass text-[2rem] leading-none font-semibold tabular-nums"
             >
               04
             </span>
             <div>
-              <p className="label-mono text-mist">
+              <p className="eyebrow text-mist">
                 A starting point to discuss
               </p>
               <h3 className="font-heading text-sand mt-2 text-[1.9rem] leading-tight">

@@ -19,7 +19,7 @@ export function PersonaCards({ items }: PersonaCardsProps) {
             key={item.title}
             x={index % 2 === 0 ? -80 : 80}
           >
-            <p className="label-mono text-brass-deep">{item.eyebrow}</p>
+            <p className="eyebrow text-brass-deep">{item.eyebrow}</p>
             <h2 className="type-h2 text-ink mt-5 text-[clamp(32px,3.4vw,48px)]">
               {item.title}
             </h2>

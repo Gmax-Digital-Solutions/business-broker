@@ -78,7 +78,7 @@ export default function CreditsPage() {
                 </li>
               </ol>
             </nav>
-            <Reveal after={0.3} as="p" className="label-mono text-brass-deep">Sample imagery</Reveal>
+            <Reveal after={0.3} as="p" className="eyebrow text-brass-deep">Sample imagery</Reveal>
             <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-5 max-w-4xl">
               Photo credits
             </SplitHeading>
@@ -106,13 +106,13 @@ export default function CreditsPage() {
               </caption>
               <thead className="border-line border-b">
                 <tr>
-                  <th className="label-mono text-stone px-6 py-4" scope="col">
+                  <th className="eyebrow text-stone px-6 py-4" scope="col">
                     File
                   </th>
-                  <th className="label-mono text-stone px-6 py-4" scope="col">
+                  <th className="eyebrow text-stone px-6 py-4" scope="col">
                     Photographer
                   </th>
-                  <th className="label-mono text-stone px-6 py-4" scope="col">
+                  <th className="eyebrow text-stone px-6 py-4" scope="col">
                     Unsplash photo
                   </th>
                 </tr>

@@ -54,15 +54,14 @@ export function FooterWordmark() {
       ref={rootRef}
     >
       <span
-        className="font-heading text-ink-2 block text-center text-[clamp(80px,16vw,240px)] leading-[0.82] tracking-[-0.035em]"
-        style={{ fontVariationSettings: '"opsz" 72' }}
+        className="font-heading text-ink-2 block text-center text-[clamp(80px,16vw,240px)] leading-[0.9] font-bold tracking-tight"
       >
         {WORD}
       </span>
       <span
-        className="font-heading text-brass pointer-events-none absolute inset-x-5 top-6 block text-center text-[clamp(80px,16vw,240px)] leading-[0.82] tracking-[-0.035em] sm:inset-x-8 lg:inset-x-10"
+        className="font-heading text-brass pointer-events-none absolute inset-x-5 top-6 block text-center text-[clamp(80px,16vw,240px)] leading-[0.9] font-bold tracking-tight sm:inset-x-8 lg:inset-x-10"
         ref={glintRef}
-        style={{ fontVariationSettings: '"opsz" 72', clipPath: "inset(0% 100% 0% 0%)" }}
+        style={{ clipPath: "inset(0% 100% 0% 0%)" }}
       >
         {WORD}
       </span>

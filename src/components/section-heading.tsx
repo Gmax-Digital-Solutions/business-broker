@@ -7,7 +7,7 @@ export { withEmphasis };
 
 type SectionHeadingProps = {
   eyebrow?: string;
-  /** Wrap one word in *asterisks* to set it in italic serif. */
+  /** Wrap one word in *asterisks* to color it brass. */
   title: string;
   description?: string;
   align?: "left" | "center";
@@ -41,7 +41,7 @@ export function SectionHeading({
           after={0.3}
           as="p"
           className={cn(
-            "label-mono mb-5",
+            "eyebrow mb-5",
             align === "center" && "mx-auto",
             inverse ? "text-brass" : "text-brass-deep",
           )}
