@@ -63,7 +63,7 @@ export function DemoBanner() {
             className="text-brass hover:text-sand focus-visible:outline-brass font-medium whitespace-nowrap underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
             href={DEMO_BUILDER.url}
             rel="noopener"
-            target="_blank"
+            target="_top"
           >
             Get a site like this
           </a>
