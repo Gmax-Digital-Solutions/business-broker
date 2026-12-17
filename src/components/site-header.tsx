@@ -1,21 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { Wordmark } from "@/src/components/wordmark";
+import { FIRM_NAME } from "@/src/config/site";
+import { Roll } from "@/src/components/motion/roll";
 
 const menus = [
   {
     id: "buy",
-    label: "Buy a Business",
+    label: "Buy",
     description: "Confidential guidance for business buyers.",
     links: [
       { label: "Businesses for sale", href: "/businesses-for-sale" },
@@ -25,7 +29,7 @@ const menus = [
   },
   {
     id: "sell",
-    label: "Sell a Business",
+    label: "Sell",
     description: "Principal-led support for a confidential business sale.",
     links: [
       { label: "Seller advisory", href: "/sell-a-business" },
@@ -34,33 +38,96 @@ const menus = [
     ],
   },
   {
-    id: "commercial",
-    label: "Commercial Real Estate",
-    description:
-      "Local insight for property, franchise, and investor decisions.",
+    id: "advisory",
+    label: "Advisory",
+    description: "Property, franchise and cross-border investor decisions.",
     links: [
       { label: "Commercial real estate", href: "/commercial-real-estate" },
-      { label: "Investor visas", href: "/investor-visas" },
       { label: "Franchise opportunities", href: "/franchise-opportunities" },
+      { label: "Investor visas", href: "/investor-visas" },
     ],
   },
 ];
 
-const simpleLinks = [{ label: "About Us", href: "/about" }];
+const simpleLinks = [
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  /** Transparent header over a dark hero until the page scrolls. */
+  overlay?: boolean;
+};
+
+export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  // Quick nav: "top" (normal), "hidden" (scrolling down past the hero),
+  // "pill" (scrolling up past the hero).
+  const [mode, setMode] = useState<"top" | "hidden" | "pill">("top");
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      // "After the hero": past the first viewport on the home page, or past
+      // the page header (~480px) elsewhere.
+      const threshold = overlay ? window.innerHeight * 0.9 : 480;
+      const delta = y - lastY;
+      if (y < threshold) setMode("top");
+      else if (delta > 4) setMode("hidden");
+      else if (delta < -4) setMode("pill");
+      if (Math.abs(delta) > 4) lastY = y;
+
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [overlay]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) =>
+      setScrolled(!entry.isIntersecting),
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpenMenu(null);
-      }
+      if (event.key === "Escape") setOpenMenu(null);
+    }
+    function handlePointerDown(event: PointerEvent) {
+      if (!navRef.current?.contains(event.target as Node)) setOpenMenu(null);
     }
 
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
   }, []);
 
   function closeMenus() {
@@ -68,49 +135,76 @@ export function SiteHeader() {
     setMobileOpen(false);
   }
 
+  // Light text only while sitting transparent over the dark hero.
+  const pill = mode === "pill";
+  const onDark = overlay && !scrolled && openMenu === null && mode === "top";
+  const navLinkClass = cn(
+    "inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[0.92rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+    onDark
+      ? "text-sand/90 hover:text-sand focus-visible:outline-brass"
+      : "text-ink/80 hover:text-ink focus-visible:outline-brass-deep",
+  );
+
   return (
     <>
-      <header className="border-border bg-card/95 sticky top-0 z-40 border-b backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
+      <div aria-hidden="true" className="h-px" ref={sentinelRef} />
+      <header
+        className={cn(
+          // Constant 76px box in every mode, so switching never shifts layout.
+          "sticky top-0 z-40 h-[76px] border-b transition-[transform,background-color,border-color] duration-500 [transition-timing-function:var(--eo)]",
+          mode === "hidden" && "-translate-y-[120%]",
+          onDark || pill
+            ? "border-transparent bg-transparent"
+            : "border-line bg-sand/90 backdrop-blur-md",
+        )}
+        data-overlay={overlay ? "" : undefined}
+        data-quicknav={mode}
+      >
+        <div
+          className={cn(
+            "relative mx-auto grid grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]",
+            pill
+              ? "border-line bg-sand/90 mt-2 h-[60px] max-w-[1120px] rounded-full border pr-2 pl-4 shadow-[0_18px_40px_-24px_rgb(14_42_35/0.45)] backdrop-blur-md mx-2 sm:mx-4 lg:mx-auto"
+              : "h-[76px] max-w-[1440px] px-5 sm:px-8 lg:px-10",
+          )}
+        >
+          {/* 2px brass reading-progress line (visible in the pill). */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-x-6 bottom-0 h-0.5 overflow-hidden rounded-full transition-opacity duration-300",
+              pill ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <span
+              className="bg-brass block h-full w-full origin-left"
+              ref={progressRef}
+              style={{ transform: "scaleX(0)" }}
+            />
+          </span>
           <Link
-            aria-label="Business Broker World home"
-            className="focus-visible:outline-brand-navy flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4"
+            aria-label={`${FIRM_NAME} home`}
+            className={cn(
+              "inline-flex min-h-11 items-center justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4",
+              onDark ? "focus-visible:outline-brass" : "focus-visible:outline-brass-deep",
+            )}
             href="/"
             onClick={closeMenus}
           >
-            <span
-              aria-hidden="true"
-              className="border-brand-bronze flex h-9 w-8 items-end justify-center gap-0.5 border-b-2 pb-1"
-            >
-              <span className="bg-brand-navy h-5 w-1.5" />
-              <span className="bg-brand-gold h-7 w-1.5" />
-              <span className="bg-brand-navy h-4 w-1.5" />
-            </span>
-            <span className="font-heading text-brand-navy text-[0.95rem] leading-tight font-bold tracking-tight sm:text-lg">
-              Business Broker
-              <span className="text-brand-bronze block text-[0.7rem] font-semibold tracking-[0.2em] uppercase sm:text-xs">
-                World
-              </span>
-            </span>
+            <Wordmark compact={pill} tone={onDark ? "light" : "dark"} />
           </Link>
 
           <nav
             aria-label="Main navigation"
             className="hidden items-center gap-1 lg:flex"
+            ref={navRef}
           >
-            <Link
-              className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-              href="/"
-              onClick={closeMenus}
-            >
-              Home
-            </Link>
             {menus.map((menu) => (
               <div className="relative" key={menu.id}>
                 <button
                   aria-controls={`${menu.id}-menu`}
                   aria-expanded={openMenu === menu.id}
-                  className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className={navLinkClass}
                   id={`${menu.id}-trigger`}
                   onClick={() =>
                     setOpenMenu(openMenu === menu.id ? null : menu.id)
@@ -120,23 +214,27 @@ export function SiteHeader() {
                   {menu.label}
                   <ChevronDown
                     aria-hidden="true"
-                    className={`size-4 transition-transform ${openMenu === menu.id ? "rotate-180" : ""}`}
+                    className={cn(
+                      "size-3.5 opacity-70 transition-transform",
+                      openMenu === menu.id && "rotate-180",
+                    )}
                   />
                 </button>
                 <div
                   aria-labelledby={`${menu.id}-trigger`}
-                  className="border-border bg-card absolute top-full left-0 z-50 mt-2 w-[min(34rem,calc(100vw-2rem))] rounded-lg border p-6 shadow-lg"
+                  className="border-line bg-paper absolute top-full left-1/2 z-50 mt-3 w-[min(26rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[14px] border p-5 shadow-[0_24px_60px_-30px_rgb(14_42_35/0.45)]"
                   hidden={openMenu !== menu.id}
                   id={`${menu.id}-menu`}
                 >
-                  <p className="font-heading text-brand-navy text-lg font-semibold">
+                  <p className="eyebrow text-brass-deep">{menu.label}</p>
+                  <p className="font-heading text-ink mt-2 text-2xl leading-tight">
                     {menu.description}
                   </p>
-                  <ul className="mt-4 grid grid-cols-2 gap-2">
+                  <ul className="border-line mt-4 border-t pt-2">
                     {menu.links.map((link) => (
                       <li key={link.href + link.label}>
                         <Link
-                          className="text-brand-slate hover:bg-secondary hover:text-brand-navy focus-visible:outline-brand-navy flex min-h-12 items-center justify-between gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2"
+                          className="text-ink hover:text-brass-deep focus-visible:outline-brass-deep flex min-h-11 items-center justify-between gap-3 rounded-md px-1 text-[0.95rem] transition-colors focus-visible:outline-2"
                           href={link.href}
                           onClick={closeMenus}
                           prefetch={false}
@@ -144,7 +242,7 @@ export function SiteHeader() {
                           {link.label}
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="text-brand-bronze size-4 shrink-0"
+                            className="text-brass-deep size-4 shrink-0"
                           />
                         </Link>
                       </li>
@@ -155,7 +253,7 @@ export function SiteHeader() {
             ))}
             {simpleLinks.map((link) => (
               <Link
-                className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                className={navLinkClass}
                 href={link.href}
                 key={link.href}
                 onClick={closeMenus}
@@ -166,58 +264,68 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-3 lg:flex">
-            <Button
-              nativeButton={false}
-              render={<Link href="/sell-a-business" prefetch={false} />}
-              size="lg"
+          <div className="flex items-center justify-self-end gap-2">
+            {/* A real link (not role="button"), styled as the brass button. */}
+            <Link
+              className={buttonVariants({
+                variant: "brass",
+                className: pill ? "px-4 sm:px-5" : "hidden sm:inline-flex",
+              })}
+              data-magnetic
+              href="/sell-a-business"
+              prefetch={false}
             >
-              Free Valuation
-              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <Roll>Request a valuation</Roll>
+            </Link>
+            <Button
+              aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+              className={cn(
+                "lg:hidden",
+                onDark
+                  ? "border-sand/30 text-sand hover:bg-sand/10 focus-visible:outline-brass"
+                  : "",
+              )}
+              onClick={() => setMobileOpen(true)}
+              size="icon"
+              variant="outline"
+            >
+              <Menu aria-hidden="true" />
             </Button>
           </div>
-
-          <Button
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-            className="min-h-11 min-w-11 lg:hidden"
-            onClick={() => setMobileOpen(true)}
-            size="icon"
-            variant="outline"
-          >
-            <Menu aria-hidden="true" />
-          </Button>
         </div>
       </header>
 
       <Sheet onOpenChange={setMobileOpen} open={mobileOpen}>
         <SheetContent
+          data-lenis-prevent
           aria-describedby={undefined}
-          className="gap-0 overflow-y-auto p-0"
+          className="bg-sand gap-0 overflow-y-auto p-0"
           side="left"
         >
-          <SheetHeader className="border-border border-b px-5 py-5">
-            <SheetTitle className="font-heading text-brand-navy">
-              Business Broker World
+          <SheetHeader className="border-line border-b px-5 py-5">
+            <SheetTitle>
+              <span className="sr-only">{FIRM_NAME}</span>
+              <Wordmark />
             </SheetTitle>
           </SheetHeader>
           <nav aria-label="Mobile navigation" className="px-5 py-4">
             <Link
-              className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy flex min-h-11 items-center rounded-md px-2 font-medium focus-visible:outline-2"
+              className="font-heading text-ink hover:text-brass-deep focus-visible:outline-brass-deep flex min-h-11 items-center rounded-md text-2xl focus-visible:outline-2"
               href="/"
               onClick={closeMenus}
             >
               Home
             </Link>
             {menus.map((menu) => (
-              <section className="border-border border-b py-4" key={menu.id}>
-                <h2 className="text-brand-bronze mb-2 text-xs font-bold tracking-[0.14em] uppercase">
+              <section className="border-line border-b py-4" key={menu.id}>
+                <h2 className="eyebrow text-brass-deep mb-2">
                   {menu.label}
                 </h2>
                 <ul className="space-y-1">
                   {menu.links.map((link) => (
                     <li key={link.href + link.label}>
                       <Link
-                        className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy flex min-h-11 items-center justify-between gap-3 rounded-md px-2 font-medium focus-visible:outline-2"
+                        className="text-ink hover:text-brass-deep focus-visible:outline-brass-deep flex min-h-11 items-center justify-between gap-3 rounded-md font-medium focus-visible:outline-2"
                         href={link.href}
                         onClick={closeMenus}
                         prefetch={false}
@@ -225,7 +333,7 @@ export function SiteHeader() {
                         {link.label}
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="text-brand-bronze size-4"
+                          className="text-brass-deep size-4"
                         />
                       </Link>
                     </li>
@@ -233,11 +341,11 @@ export function SiteHeader() {
                 </ul>
               </section>
             ))}
-            <ul className="border-border space-y-1 border-b py-4">
+            <ul className="border-line space-y-1 border-b py-4">
               {simpleLinks.map((link) => (
                 <li key={link.href}>
                   <Link
-                    className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy flex min-h-11 items-center rounded-md px-2 font-medium focus-visible:outline-2"
+                    className="text-ink hover:text-brass-deep focus-visible:outline-brass-deep flex min-h-11 items-center rounded-md font-medium focus-visible:outline-2"
                     href={link.href}
                     onClick={closeMenus}
                     prefetch={false}
@@ -246,24 +354,15 @@ export function SiteHeader() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  className="text-brand-navy hover:bg-secondary focus-visible:outline-brand-navy flex min-h-11 items-center rounded-md px-2 font-medium focus-visible:outline-2"
-                  href="/contact"
-                  onClick={closeMenus}
-                  prefetch={false}
-                >
-                  Contact
-                </Link>
-              </li>
             </ul>
             <Link
-              className="bg-brand-navy text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-brand-navy mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-md px-4 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+              data-magnetic
+              className="bg-brass text-ink focus-visible:outline-brass-deep mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
               href="/sell-a-business"
               onClick={closeMenus}
               prefetch={false}
             >
-              Free Valuation
+              <Roll>Request a valuation</Roll>
             </Link>
           </nav>
         </SheetContent>
@@ -271,21 +370,23 @@ export function SiteHeader() {
 
       <nav
         aria-label="Quick actions"
-        className="border-border bg-card/95 fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-20px_var(--brand-navy)] backdrop-blur lg:hidden"
+        className="border-line bg-sand/95 fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur sm:hidden"
       >
         <Link
-          className="border-border bg-card text-brand-navy focus-visible:outline-brand-navy inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-center text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+          data-magnetic
+          className="border-ink/20 text-ink focus-visible:outline-brass-deep inline-flex min-h-11 items-center justify-center rounded-full border px-3 text-center text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
           href="/businesses-for-sale"
           prefetch={false}
         >
-          Explore listings
+          <Roll>Browse listings</Roll>
         </Link>
         <Link
-          className="bg-brand-bronze text-primary-foreground focus-visible:outline-brand-navy inline-flex min-h-11 items-center justify-center rounded-md px-3 text-center text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+          data-magnetic
+          className="bg-brass text-ink focus-visible:outline-brass-deep inline-flex min-h-11 items-center justify-center rounded-full px-3 text-center text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
           href="/sell-a-business"
           prefetch={false}
         >
-          Request valuation
+          <Roll>Request a valuation</Roll>
         </Link>
       </nav>
     </>

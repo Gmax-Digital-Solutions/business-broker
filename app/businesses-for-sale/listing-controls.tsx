@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { listingAreas, listingCredentials, listingSorts } from "@/src/features/listings/types";
 import type { ListingCategoryCount } from "@/src/features/listings/types";
+import { Roll } from "@/src/components/motion/roll";
 
 const queryParsers = {
   q: parseAsString.withDefault(""),
@@ -86,12 +87,12 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
   return (
     <div className="border-border bg-card space-y-6 rounded-lg border p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-brand-navy inline-flex items-center gap-2 text-lg font-semibold">
+        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg leading-[1.1]">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Filters
         </h2>
         <button
-          className="text-brand-bronze focus-visible:outline-brand-navy min-h-11 px-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-2"
+          className="text-brass-deep focus-visible:outline-brass-deep min-h-11 px-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-2"
           onClick={clearFilters}
           type="button"
         >
@@ -100,13 +101,13 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </div>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="text-brand-navy mb-3 text-xs font-bold tracking-[0.1em] uppercase">
+        <legend className="eyebrow text-ink mb-3">
           Industry sector
         </legend>
         <div className="flex flex-wrap gap-2">
           <button
             aria-pressed={!selectedIndustry}
-            className={`min-h-9 rounded-sm border px-2.5 text-xs font-semibold ${!selectedIndustry ? "border-brand-navy bg-brand-navy text-primary-foreground" : "border-border bg-card text-brand-slate"}`}
+            className={`min-h-9 rounded-sm border px-2.5 text-xs font-semibold ${!selectedIndustry ? "border-ink bg-ink text-primary-foreground" : "border-border bg-card text-stone"}`}
             onClick={() => update({ industry: "" })}
             type="button"
           >
@@ -115,7 +116,7 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
           {categories.map(({ category, count }) => (
             <button
               aria-pressed={selectedIndustry === category}
-              className={`min-h-9 rounded-sm border px-2.5 text-xs font-semibold ${selectedIndustry === category ? "border-brand-navy bg-brand-navy text-primary-foreground" : "border-border bg-card text-brand-slate"}`}
+              className={`min-h-9 rounded-sm border px-2.5 text-xs font-semibold ${selectedIndustry === category ? "border-ink bg-ink text-primary-foreground" : "border-border bg-card text-stone"}`}
               key={category}
               onClick={() =>
                 update({ industry: selectedIndustry === category ? "" : category })
@@ -129,14 +130,14 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="text-brand-navy mb-2 text-xs font-bold tracking-[0.1em] uppercase">
+        <legend className="eyebrow text-ink mb-2">
           Asking price
         </legend>
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-brand-slate text-xs">
+          <label className="text-stone text-xs">
             Minimum
             <select
-              className="border-input bg-card text-brand-navy mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
+              className="border-input bg-card text-ink mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
               onChange={(event) => setMinimumPrice(event.target.value)}
               value={filters.minPrice ?? ""}
             >
@@ -147,10 +148,10 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
               <option value="2500000">$2,500,000+</option>
             </select>
           </label>
-          <label className="text-brand-slate text-xs">
+          <label className="text-stone text-xs">
             Maximum
             <select
-              className="border-input bg-card text-brand-navy mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
+              className="border-input bg-card text-ink mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
               onChange={(event) => setMaximumPrice(event.target.value)}
               value={filters.maxPrice ?? ""}
             >
@@ -165,12 +166,12 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="text-brand-navy mb-2 text-xs font-bold tracking-[0.1em] uppercase">
+        <legend className="eyebrow text-ink mb-2">
           Minimum annual cash flow
         </legend>
         <select
           aria-label="Minimum annual cash flow"
-          className="border-input bg-card text-brand-navy min-h-10 w-full rounded-md border px-2 text-sm"
+          className="border-input bg-card text-ink min-h-10 w-full rounded-md border px-2 text-sm"
           onChange={(event) =>
             update({
               minCashFlow: event.target.value ? Number(event.target.value) : null,
@@ -185,24 +186,24 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
           <option value="500000">$500,000+</option>
           <option value="750000">$750,000+</option>
         </select>
-        <p className="text-brand-slate mt-2 text-xs leading-5">
+        <p className="text-stone mt-2 text-xs leading-5">
           Used to narrow results; confidential financial details remain hidden.
         </p>
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="text-brand-navy mb-2 text-xs font-bold tracking-[0.1em] uppercase">
+        <legend className="eyebrow text-ink mb-2">
           Sub-market / county
         </legend>
         <div className="space-y-1">
           {listingAreas.map((area) => (
             <label
-              className="text-brand-slate flex min-h-10 items-center gap-2 text-sm"
+              className="text-stone flex min-h-10 items-center gap-2 text-sm"
               key={area.value}
             >
               <input
                 checked={selectedArea === area.value}
-                className="accent-brand-navy size-4"
+                className="accent-ink size-4"
                 name="listing-area"
                 onChange={() =>
                   update({
@@ -218,18 +219,18 @@ function FilterPanel({ categories }: { categories: ListingCategoryCount[] }) {
       </fieldset>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="text-brand-navy mb-2 text-xs font-bold tracking-[0.1em] uppercase">
+        <legend className="eyebrow text-ink mb-2">
           Financing & attributes
         </legend>
         <div className="space-y-1">
           {listingCredentials.map((credential) => (
             <label
-              className="text-brand-slate flex min-h-10 items-center gap-2 text-sm"
+              className="text-stone flex min-h-10 items-center gap-2 text-sm"
               key={credential.value}
             >
               <input
                 checked={selectedCredential === credential.value}
-                className="accent-brand-navy size-4"
+                className="accent-ink size-4"
                 name="listing-credential"
                 onChange={() =>
                   update({
@@ -271,10 +272,10 @@ export function ListingToolbar({
   return (
     <div className="border-border bg-background/95 sticky top-16 z-30 mb-6 border-y px-5 py-3 backdrop-blur sm:px-8 lg:px-10">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <p className="text-brand-navy text-sm font-semibold">
-          Showing <span className="text-brand-bronze font-bold">{total}</span>{" "}
+        <p className="text-ink text-sm font-semibold">
+          Showing <span className="text-brass-deep font-bold">{total}</span>{" "}
           active opportunities
-          <span className="text-brand-slate ml-2 hidden text-xs font-normal sm:inline">
+          <span className="text-stone ml-2 hidden text-xs font-normal sm:inline">
             · Confidentiality protocols apply
           </span>
         </p>
@@ -284,10 +285,10 @@ export function ListingToolbar({
               <span className="sr-only">Search listings by keyword</span>
               <Search
                 aria-hidden="true"
-                className="text-brand-slate absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                className="text-stone absolute top-1/2 left-3 size-4 -translate-y-1/2"
               />
               <input
-                className="border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                className="border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:outline-none"
                 defaultValue={filters.q}
                 key={filters.q}
                 name="q"
@@ -307,7 +308,7 @@ export function ListingToolbar({
             Sort listings
           </label>
           <select
-            className="border-input bg-card text-brand-navy min-h-11 rounded-md border px-3 text-sm"
+            className="border-input bg-card text-ink min-h-11 rounded-md border px-3 text-sm"
             id="listing-sort"
             onChange={(event) =>
               void setFilters({
@@ -327,7 +328,7 @@ export function ListingToolbar({
             <button
               aria-label="Grid view"
               aria-pressed={filters.view === "grid"}
-              className="border-border text-brand-navy inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border aria-pressed:bg-secondary"
+              className="border-border text-ink inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border aria-pressed:bg-secondary"
               onClick={() => void setFilters({ view: "grid" })}
               type="button"
             >
@@ -336,7 +337,7 @@ export function ListingToolbar({
             <button
               aria-label="List view"
               aria-pressed={filters.view === "list"}
-              className="border-border text-brand-navy inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border aria-pressed:bg-secondary"
+              className="border-border text-ink inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border aria-pressed:bg-secondary"
               onClick={() => void setFilters({ view: "list" })}
               type="button"
             >
@@ -344,10 +345,11 @@ export function ListingToolbar({
             </button>
           </div>
           <a
-            className="border-brand-bronze text-brand-bronze focus-visible:outline-brand-navy inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+            data-magnetic
+            className="border-brass text-brass-deep focus-visible:outline-brass-deep inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
             href="#save-search"
           >
-            Save Search
+            <Roll>Save Search</Roll>
           </a>
           <Sheet>
             <SheetTrigger
@@ -363,12 +365,13 @@ export function ListingToolbar({
               Filters
             </SheetTrigger>
             <SheetContent
+              data-lenis-prevent
               aria-describedby={undefined}
               className="gap-0 overflow-y-auto p-0 sm:max-w-md"
               side="right"
             >
               <SheetHeader className="border-border border-b px-5 py-4">
-                <SheetTitle className="font-heading text-brand-navy">
+                <SheetTitle className="font-heading text-ink">
                   Refine opportunities
                 </SheetTitle>
               </SheetHeader>
@@ -389,7 +392,7 @@ export function ListingFilterSidebar({
   categories: ListingCategoryCount[];
 }) {
   return (
-    <aside aria-label="Listing filters" className="hidden lg:block">
+    <aside aria-label="Listing filters" className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
       <FilterPanel categories={categories} />
     </aside>
   );
@@ -413,9 +416,9 @@ export function ListingPagination({
       aria-label="Listing pages"
       className="border-border bg-card mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
     >
-      <p className="text-brand-slate text-sm">
-        Page <strong className="text-brand-navy">{page}</strong> of{" "}
-        <strong className="text-brand-navy">{totalPages}</strong>
+      <p className="text-stone text-sm">
+        Page <strong className="text-ink">{page}</strong> of{" "}
+        <strong className="text-ink">{totalPages}</strong>
       </p>
       <div className="flex items-center gap-2">
         <Button

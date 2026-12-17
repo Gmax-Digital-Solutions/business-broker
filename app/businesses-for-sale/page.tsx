@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BriefcaseBusiness, ChevronRight } from "lucide-react";
 
 import { SectionHeading } from "@/src/components/section-heading";
+import { Reveal } from "@/src/components/motion/reveal";
 import { SiteFooter } from "@/src/components/site-footer";
 import { SiteHeader } from "@/src/components/site-header";
 import type { ListingFilters } from "@/src/features/listings/types";
@@ -21,7 +22,7 @@ import {
 import { parseListingFilters, parseRequestedListing } from "./search-params";
 
 export const metadata: Metadata = {
-  title: "Businesses for Sale | Business Broker World",
+  title: "Businesses for Sale | Palmgate Business Advisors",
   description:
     "Explore confidential business opportunities across Sarasota, Bradenton, and Southwest Florida.",
 };
@@ -50,13 +51,13 @@ export default async function BusinessesForSalePage(
   return (
     <>
       <SiteHeader />
-      <main className="bg-brand-offwhite flex-1 pb-16">
+      <main className="bg-sand flex-1 pb-16">
         <section className="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 sm:pt-10 lg:px-10">
-          <nav aria-label="Breadcrumb" className="text-brand-slate mb-6 text-sm">
+          <nav aria-label="Breadcrumb" className="text-stone mb-6 text-sm">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link
-                  className="hover:text-brand-navy focus-visible:outline-brand-navy rounded-sm focus-visible:outline-2"
+                  className="hover:text-ink focus-visible:outline-brass-deep rounded-sm focus-visible:outline-2"
                   href="/"
                 >
                   Home
@@ -66,7 +67,7 @@ export default async function BusinessesForSalePage(
                 <ChevronRight className="size-4" />
               </li>
               <li>
-                <span className="text-brand-navy font-semibold">Buy a Business</span>
+                <span className="text-ink font-semibold">Buy a Business</span>
               </li>
               <li aria-hidden="true">
                 <ChevronRight className="size-4" />
@@ -95,22 +96,22 @@ export default async function BusinessesForSalePage(
             <div className="min-w-0">
               {result.items.length > 0 ? (
                 <ul className={cardsClassName}>
-                  {result.items.map((listing) => (
-                    <li key={listing.id}>
-                      <ListingCard listing={listing} />
-                    </li>
+                  {result.items.map((listing, index) => (
+                    <Reveal as="li" d={index} key={listing.id} wipe>
+                      <ListingCard eager={index === 0} listing={listing} />
+                    </Reveal>
                   ))}
                 </ul>
               ) : (
                 <div className="border-border bg-card rounded-lg border p-8 text-center">
                   <BriefcaseBusiness
                     aria-hidden="true"
-                    className="text-brand-bronze mx-auto size-9"
+                    className="text-brass-deep mx-auto size-9"
                   />
-                  <h2 className="font-heading text-brand-navy mt-4 text-xl font-semibold">
+                  <h2 className="font-heading text-ink mt-4 text-xl leading-[1.1]">
                     No opportunities match those filters
                   </h2>
-                  <p className="text-brand-slate mt-2 text-sm leading-6">
+                  <p className="text-stone mt-2 text-sm leading-6">
                     Adjust your search or clear the filters to see available
                     opportunities.
                   </p>

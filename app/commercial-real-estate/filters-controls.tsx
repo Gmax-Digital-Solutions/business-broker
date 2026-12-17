@@ -80,12 +80,12 @@ function FilterPanel() {
   return (
     <div className="border-border bg-card space-y-6 rounded-lg border p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-brand-navy inline-flex items-center gap-2 text-lg font-semibold">
+        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg leading-[1.1]">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Refine properties
         </h2>
         <button
-          className="text-brand-bronze focus-visible:outline-brand-navy min-h-11 px-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-2"
+          className="text-brass-deep focus-visible:outline-brass-deep min-h-11 px-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-2"
           onClick={clearFilters}
           type="button"
         >
@@ -93,10 +93,10 @@ function FilterPanel() {
         </button>
       </div>
 
-      <label className="text-brand-slate block text-xs font-semibold" htmlFor="commercial-type">
+      <label className="text-stone block text-xs font-semibold" htmlFor="commercial-type">
         Property classification
         <select
-          className="border-input bg-card text-brand-navy mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
+          className="border-input bg-card text-ink mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
           id="commercial-type"
           onChange={(event) => update({ propertyType: event.target.value })}
           value={filters.propertyType}
@@ -110,10 +110,10 @@ function FilterPanel() {
         </select>
       </label>
 
-      <label className="text-brand-slate block text-xs font-semibold" htmlFor="commercial-area">
+      <label className="text-stone block text-xs font-semibold" htmlFor="commercial-area">
         Submarket / county
         <select
-          className="border-input bg-card text-brand-navy mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
+          className="border-input bg-card text-ink mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
           id="commercial-area"
           onChange={(event) => update({ area: event.target.value })}
           value={filters.area}
@@ -127,10 +127,10 @@ function FilterPanel() {
         </select>
       </label>
 
-      <label className="text-brand-slate block text-xs font-semibold" htmlFor="commercial-transaction">
+      <label className="text-stone block text-xs font-semibold" htmlFor="commercial-transaction">
         Transaction type
         <select
-          className="border-input bg-card text-brand-navy mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
+          className="border-input bg-card text-ink mt-1 min-h-11 w-full rounded-md border px-3 text-sm"
           id="commercial-transaction"
           onChange={(event) => update({ transaction: event.target.value })}
           value={filters.transaction}
@@ -145,14 +145,14 @@ function FilterPanel() {
       </label>
 
       <fieldset className="border-border border-t pt-4">
-        <legend className="text-brand-slate mb-2 text-xs font-semibold">
+        <legend className="text-stone mb-2 text-xs font-semibold">
           Building area
         </legend>
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-brand-slate text-xs" htmlFor="commercial-min-area">
+          <label className="text-stone text-xs" htmlFor="commercial-min-area">
             Minimum
             <select
-              className="border-input bg-card text-brand-navy mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
+              className="border-input bg-card text-ink mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
               id="commercial-min-area"
               onChange={(event) => setMinimumArea(event.target.value)}
               value={filters.minArea ?? ""}
@@ -163,10 +163,10 @@ function FilterPanel() {
               <option value="50000">50,000+ sq ft</option>
             </select>
           </label>
-          <label className="text-brand-slate text-xs" htmlFor="commercial-max-area">
+          <label className="text-stone text-xs" htmlFor="commercial-max-area">
             Maximum
             <select
-              className="border-input bg-card text-brand-navy mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
+              className="border-input bg-card text-ink mt-1 min-h-10 w-full rounded-md border px-2 text-xs"
               id="commercial-max-area"
               onChange={(event) => setMaximumArea(event.target.value)}
               value={filters.maxArea ?? ""}
@@ -206,9 +206,9 @@ export function CommercialPropertyToolbar({
 
   return (
     <div className="border-border bg-background/95 mb-6 flex flex-col gap-3 border-y px-5 py-3 backdrop-blur sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-      <p className="text-brand-navy text-sm font-semibold">
+      <p className="text-ink text-sm font-semibold">
         {total} available commercial {total === 1 ? "property" : "properties"}
-        <span className="text-brand-slate ml-2 hidden text-xs font-normal sm:inline">
+        <span className="text-stone ml-2 hidden text-xs font-normal sm:inline">
           · Address and financial details are not shown
         </span>
       </p>
@@ -218,10 +218,10 @@ export function CommercialPropertyToolbar({
             <span className="sr-only">Search commercial properties</span>
             <Search
               aria-hidden="true"
-              className="text-brand-slate absolute top-1/2 left-3 size-4 -translate-y-1/2"
+              className="text-stone absolute top-1/2 left-3 size-4 -translate-y-1/2"
             />
             <input
-              className="border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:outline-none"
               defaultValue={filters.query}
               key={filters.query}
               name="q"
@@ -242,7 +242,7 @@ export function CommercialPropertyToolbar({
           Sort commercial properties
         </label>
         <select
-          className="border-input bg-card text-brand-navy min-h-11 rounded-md border px-3 text-sm"
+          className="border-input bg-card text-ink min-h-11 rounded-md border px-3 text-sm"
           id="commercial-sort"
           onChange={(event) => {
             void setQueryState({ sort: event.target.value, page: 1 });
@@ -268,12 +268,13 @@ export function CommercialPropertyToolbar({
             Filters
           </SheetTrigger>
           <SheetContent
+            data-lenis-prevent
             aria-describedby={undefined}
             className="gap-0 overflow-y-auto p-0 sm:max-w-md"
             side="right"
           >
             <SheetHeader className="border-border border-b px-5 py-4">
-              <SheetTitle className="font-heading text-brand-navy">
+              <SheetTitle className="font-heading text-ink">
                 Refine properties
               </SheetTitle>
             </SheetHeader>
@@ -289,7 +290,7 @@ export function CommercialPropertyToolbar({
 
 export function CommercialPropertyFilterSidebar() {
   return (
-    <aside aria-label="Commercial property filters" className="hidden lg:block">
+    <aside aria-label="Commercial property filters" className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
       <FilterPanel />
     </aside>
   );
@@ -313,9 +314,9 @@ export function CommercialPropertyPagination({
       aria-label="Commercial property pages"
       className="border-border bg-card mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
     >
-      <p className="text-brand-slate text-sm">
-        Page <strong className="text-brand-navy">{page}</strong> of{" "}
-        <strong className="text-brand-navy">{totalPages}</strong>
+      <p className="text-stone text-sm">
+        Page <strong className="text-ink">{page}</strong> of{" "}
+        <strong className="text-ink">{totalPages}</strong>
       </p>
       <div className="flex items-center gap-2">
         <Button

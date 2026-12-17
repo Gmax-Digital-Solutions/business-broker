@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import type { ContactActionState } from "@/src/features/contact/types";
+import { sendLeadNotification } from "@/src/lib/lead-notifications";
 import { getPrismaClient } from "@/src/lib/prisma";
 
 const inquirySchema = z.object({
@@ -92,6 +93,17 @@ export async function submitContactInquiry(
       message: "We couldn't submit your inquiry. Please try again.",
     };
   }
+
+  await sendLeadNotification({
+    form: "Contact inquiry",
+    fields: {
+      fullName: parsed.data.fullName,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      topic: parsed.data.topic,
+      message: parsed.data.message,
+    },
+  });
 
   return {
     status: "success",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -15,16 +16,21 @@ import {
 
 import { ListingCard } from "@/app/businesses-for-sale/listing-card";
 import { BuyerCriteriaForm } from "@/app/businesses-for-sale/lead-forms";
+import { Reveal } from "@/src/components/motion/reveal";
+import { SampleBadge } from "@/src/components/sample-badge";
+import { getSampleImage } from "@/src/lib/sample-images";
+import { SplitHeading } from "@/src/components/motion/split-heading";
 import { SiteFooter } from "@/src/components/site-footer";
 import { SiteHeader } from "@/src/components/site-header";
 import type { ListingOption } from "@/src/features/listings/types";
+import { Roll } from "@/src/components/motion/roll";
 import {
   getPublicBusinessListing,
   getRelatedPublicBusinessListings,
 } from "./data";
 
 export const metadata: Metadata = {
-  title: "Confidential Business Listing | Business Broker World",
+  title: "Confidential Business Listing | Palmgate Business Advisors",
   description:
     "Review public information about this Southwest Florida business opportunity and request qualified access to confidential materials.",
 };
@@ -56,13 +62,13 @@ export default async function BusinessListingDetailPage(
   return (
     <>
       <SiteHeader />
-      <main className="bg-brand-offwhite flex-1 pb-16">
+      <main className="bg-sand flex-1 pb-16">
         <div className="mx-auto max-w-[1440px] px-5 pt-6 sm:px-8 sm:pt-8 lg:px-10">
-          <nav aria-label="Breadcrumb" className="text-brand-slate mb-6 text-sm">
+          <nav aria-label="Breadcrumb" className="text-stone mb-6 text-sm">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link
-                  className="hover:text-brand-navy focus-visible:outline-brand-navy rounded-sm focus-visible:outline-2"
+                  className="hover:text-ink focus-visible:outline-brass-deep rounded-sm focus-visible:outline-2"
                   href="/"
                 >
                   Home
@@ -73,7 +79,7 @@ export default async function BusinessListingDetailPage(
               </li>
               <li>
                 <Link
-                  className="hover:text-brand-navy focus-visible:outline-brand-navy rounded-sm focus-visible:outline-2"
+                  className="hover:text-ink focus-visible:outline-brass-deep rounded-sm focus-visible:outline-2"
                   href="/businesses-for-sale"
                 >
                   Businesses for sale
@@ -82,40 +88,41 @@ export default async function BusinessListingDetailPage(
               <li aria-hidden="true">
                 <ChevronRight className="size-4" />
               </li>
-              <li aria-current="page" className="text-brand-navy font-semibold">
+              <li aria-current="page" className="text-ink font-semibold">
                 Listing details
               </li>
             </ol>
           </nav>
 
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="bg-brand-navy text-primary-foreground inline-flex min-h-7 items-center gap-1.5 rounded-sm border-l-2 border-brand-gold px-2.5 text-[0.65rem] font-bold tracking-[0.12em] uppercase">
+            <SampleBadge className="min-h-7" />
+            <span className="eyebrow bg-ink text-primary-foreground inline-flex min-h-7 items-center gap-1.5 rounded-full border-l-2 border-brass px-2.5">
               <LockKeyhole aria-hidden="true" className="size-3.5" />
               Confidential opportunity
             </span>
             {listing.credentials ? (
-              <span className="border-border bg-card text-brand-navy inline-flex min-h-7 items-center gap-1.5 rounded-sm border px-2.5 text-[0.65rem] font-bold tracking-[0.08em] uppercase">
+              <span className="eyebrow border-border bg-card text-ink inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5">
                 <BadgeCheck
                   aria-hidden="true"
-                  className="text-brand-bronze size-3.5"
+                  className="text-brass-deep size-3.5"
                 />
                 {listing.credentials}
               </span>
             ) : null}
           </div>
 
-          <h1 className="font-heading text-brand-navy text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+          <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink">
             {listing.title}
-          </h1>
-          <p className="text-brand-slate mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base">
+          </SplitHeading>
+          <Reveal after={0.45} as="p" className="text-stone mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base">
             <MapPin
               aria-hidden="true"
-              className="text-brand-bronze size-4 shrink-0"
+              className="text-brass-deep size-4 shrink-0"
             />
             <span>{listing.location}</span>
             <span aria-hidden="true">·</span>
             <span>{listing.category}</span>
-          </p>
+          </Reveal>
 
           <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(19rem,0.8fr)]">
             <div className="min-w-0 space-y-6">
@@ -123,16 +130,32 @@ export default async function BusinessListingDetailPage(
                 aria-label="Confidential listing overview"
                 className="grid gap-3 sm:grid-cols-[minmax(0,1.65fr)_minmax(10rem,0.55fr)]"
               >
-                <div className="bg-brand-navy text-primary-foreground relative flex min-h-64 flex-col justify-between overflow-hidden rounded-lg p-6 sm:min-h-[25rem] sm:p-8">
+                {/* 16:10 photo box from sm up; the clipped photo layer lets the
+                    tile grow taller only if its text needs more room. */}
+                <Reveal
+                  className="bg-ink text-sand relative flex min-h-64 flex-col justify-between rounded-[14px] p-6 sm:aspect-[16/10] sm:p-8"
+                  wipe
+                >
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_15%,rgba(217,119,6,0.3),transparent_35%),linear-gradient(135deg,transparent_45%,rgba(255,255,255,0.08))]"
-                  />
+                    className="absolute inset-0 overflow-hidden rounded-[14px]"
+                    data-wipe
+                  >
+                    <Image
+                      alt=""
+                      className="object-cover opacity-60"
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1440px) 700px, (min-width: 1024px) 50vw, (min-width: 640px) 70vw, 100vw"
+                      src={getSampleImage(listing.category, listing.slug)}
+                    />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(14_42_35/0.55)_0%,rgb(14_42_35/0.92)_100%)]" />
+                  </div>
                   <div className="relative flex items-center justify-between gap-4">
-                    <span className="text-brand-gold text-xs font-bold tracking-[0.14em] uppercase">
+                    <span className="eyebrow text-brass">
                       {listing.category}
                     </span>
-                    <span className="border-primary-foreground/30 bg-brand-navy/70 inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[0.65rem] font-bold tracking-wider uppercase">
+                    <span className="eyebrow border-primary-foreground/30 bg-ink/70 inline-flex items-center gap-1.5 rounded-full border px-2 py-1">
                       <LockKeyhole aria-hidden="true" className="size-3" />
                       NDA required
                     </span>
@@ -140,10 +163,10 @@ export default async function BusinessListingDetailPage(
                   <div className="relative">
                     <Anchor
                       aria-hidden="true"
-                      className="text-brand-gold mb-5 size-14"
+                      className="text-brass mb-5 size-14"
                       strokeWidth={1.3}
                     />
-                    <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
+                    <h2 className="font-heading text-2xl sm:text-3xl leading-[1.1]">
                       A closer look, shared with discretion.
                     </h2>
                     <p className="text-primary-foreground/75 mt-3 max-w-xl text-sm leading-6">
@@ -155,73 +178,44 @@ export default async function BusinessListingDetailPage(
                     Location and opportunity information may be generalized to
                     protect confidentiality.
                   </p>
-                </div>
+                </Reveal>
                 <div className="grid gap-3 sm:grid-rows-2">
                   <div className="border-border bg-card flex min-h-28 flex-col justify-between rounded-lg border p-4 sm:min-h-0">
                     <ShieldCheck
                       aria-hidden="true"
-                      className="text-brand-bronze size-6"
+                      className="text-brass-deep size-6"
                     />
-                    <p className="font-heading text-brand-navy mt-5 text-sm font-semibold">
+                    <p className="font-heading text-ink mt-5 text-sm">
                       Buyer qualification
                     </p>
-                    <p className="text-brand-slate mt-1 text-xs leading-5">
+                    <p className="text-stone mt-1 text-xs leading-5">
                       Confidential materials require advisor review.
                     </p>
                   </div>
-                  <div className="border-border bg-brand-offwhite flex min-h-28 flex-col justify-between rounded-lg border p-4 sm:min-h-0">
+                  <div className="border-border bg-sand flex min-h-28 flex-col justify-between rounded-lg border p-4 sm:min-h-0">
                     <LockKeyhole
                       aria-hidden="true"
-                      className="text-brand-bronze size-6"
+                      className="text-brass-deep size-6"
                     />
-                    <p className="font-heading text-brand-navy mt-5 text-sm font-semibold">
+                    <p className="font-heading text-ink mt-5 text-sm">
                       NDA process
                     </p>
-                    <p className="text-brand-slate mt-1 text-xs leading-5">
+                    <p className="text-stone mt-1 text-xs leading-5">
                       A request is not an executed agreement or approval.
                     </p>
                   </div>
                 </div>
               </section>
 
-              <section className="border-border bg-card rounded-lg border p-5 sm:p-7">
-                <p className="text-brand-bronze text-[0.65rem] font-bold tracking-[0.14em] uppercase">
+              <section className="border-line bg-paper rounded-[14px] border p-6 sm:p-8">
+                <p className="eyebrow text-brass-deep">
                   Public opportunity profile
                 </p>
-                <h2 className="font-heading text-brand-navy mt-2 text-xl font-semibold sm:text-2xl">
-                  At a glance
-                </h2>
-                <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-                  <div className="bg-brand-offwhite rounded-md p-4">
-                    <dt className="text-brand-slate text-xs font-semibold tracking-wide uppercase">
-                      Industry
-                    </dt>
-                    <dd className="text-brand-navy mt-2 text-sm font-semibold">
-                      {listing.category}
-                    </dd>
-                  </div>
-                  <div className="bg-brand-offwhite rounded-md p-4">
-                    <dt className="text-brand-slate text-xs font-semibold tracking-wide uppercase">
-                      Market
-                    </dt>
-                    <dd className="text-brand-navy mt-2 text-sm font-semibold">
-                      {listing.location}
-                    </dd>
-                  </div>
-                  <div className="bg-brand-offwhite rounded-md p-4">
-                    <dt className="text-brand-slate text-xs font-semibold tracking-wide uppercase">
-                      Access
-                    </dt>
-                    <dd className="text-brand-navy mt-2 text-sm font-semibold">
-                      Qualification and NDA
-                    </dd>
-                  </div>
-                </dl>
-                <div className="border-border mt-5 border-t pt-5">
-                  <h3 className="font-heading text-brand-navy text-lg font-semibold">
+                <div>
+                  <h3 className="font-heading text-ink mt-3 text-[1.75rem] leading-tight">
                     Confidential materials available for review
                   </h3>
-                  <p className="text-brand-slate mt-2 text-sm leading-6">
+                  <p className="text-stone mt-2 text-sm leading-6">
                     Subject to buyer qualification, seller approval, and an
                     executed non-disclosure agreement, an advisor may provide
                     additional information about:
@@ -229,12 +223,12 @@ export default async function BusinessListingDetailPage(
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {confidentialMaterials.map((material) => (
                       <li
-                        className="text-brand-navy flex items-start gap-2 text-sm leading-5"
+                        className="text-ink flex items-start gap-2 text-sm leading-5"
                         key={material}
                       >
                         <Check
                           aria-hidden="true"
-                          className="text-brand-bronze mt-0.5 size-4 shrink-0"
+                          className="text-brass-deep mt-0.5 size-4 shrink-0"
                         />
                         {material}
                       </li>
@@ -243,24 +237,24 @@ export default async function BusinessListingDetailPage(
                 </div>
               </section>
 
-              <section className="border-brand-bronze/30 bg-secondary rounded-lg border p-5 sm:p-7">
+              <section className="border-brass/30 bg-secondary rounded-lg border p-5 sm:p-7">
                 <div className="flex items-start gap-3">
                   <LockKeyhole
                     aria-hidden="true"
-                    className="text-brand-bronze mt-0.5 size-5 shrink-0"
+                    className="text-brass-deep mt-0.5 size-5 shrink-0"
                   />
                   <div>
-                    <h2 className="font-heading text-brand-navy text-lg font-semibold">
+                    <h2 className="font-heading text-ink text-lg leading-[1.1]">
                       Financial and identifying details are withheld
                     </h2>
-                    <p className="text-brand-slate mt-2 text-sm leading-6">
+                    <p className="text-stone mt-2 text-sm leading-6">
                       This public page does not include asking price, revenue,
                       cash flow, exact facility address, or other confidential
                       operating information. Submitting a request does not
                       guarantee access or availability.
                     </p>
                     <Link
-                      className="text-brand-bronze focus-visible:outline-brand-navy mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="text-brass-deep focus-visible:outline-brass-deep mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
                       href="#buyer-criteria"
                     >
                       Request a confidential review
@@ -271,30 +265,70 @@ export default async function BusinessListingDetailPage(
               </section>
             </div>
 
-            <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-              <BuyerCriteriaForm compact listings={[target]} target={target} />
+            <aside
+              aria-label="Opportunity figures"
+              className="min-w-0 lg:sticky lg:top-24 lg:row-span-2 lg:self-start"
+            >
+              <div className="border-line bg-paper rounded-[14px] border p-6 sm:p-7">
+                <p className="eyebrow text-brass-deep">At a glance</p>
+                <dl className="divide-line mt-4 divide-y">
+                  {[
+                    { label: "Industry", value: listing.category },
+                    { label: "Market", value: listing.location },
+                    { label: "Access", value: "Qualification and NDA" },
+                    { label: "Financials", value: "Shared after NDA" },
+                  ].map((item) => (
+                    <div
+                      className="flex items-baseline justify-between gap-4 py-3.5"
+                      key={item.label}
+                    >
+                      <dt className="eyebrow text-stone">
+                        {item.label}
+                      </dt>
+                      <dd className="text-ink text-right text-[0.95rem] font-medium">
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link
+                  data-magnetic
+                  className="bg-brass text-ink focus-visible:outline-brass-deep mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 font-medium transition-colors hover:bg-[#c29b58] focus-visible:outline-2 focus-visible:outline-offset-2"
+                  href="#buyer-criteria"
+                >
+                  <Roll>Request a confidential review</Roll>
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </Link>
+                <p className="text-stone mt-4 text-xs leading-5">
+                  A request is not an executed agreement or approval.
+                </p>
+              </div>
             </aside>
+
+            <div className="min-w-0 lg:col-start-1">
+              <BuyerCriteriaForm compact listings={[target]} target={target} />
+            </div>
           </div>
 
           <section aria-labelledby="related-listings-title" className="mt-14">
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-brand-bronze text-xs font-bold tracking-[0.14em] uppercase">
+                <p className="eyebrow text-brass-deep">
                   Listing intermediary
                 </p>
                 <h2
-                  className="font-heading text-brand-navy mt-2 text-2xl font-semibold sm:text-3xl"
+                  className="font-heading text-ink mt-2 text-2xl sm:text-3xl leading-[1.1]"
                   id="related-listings-title"
                 >
                   Similar businesses for sale
                 </h2>
-                <p className="text-brand-slate mt-2 max-w-2xl text-sm leading-6">
+                <p className="text-stone mt-2 max-w-2xl text-sm leading-6">
                   Explore other active opportunities. Their confidential
                   information is also withheld pending qualification and NDA.
                 </p>
               </div>
               <Link
-                className="text-brand-bronze focus-visible:outline-brand-navy inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="text-brass-deep focus-visible:outline-brass-deep inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
                 href="/businesses-for-sale"
               >
                 View all listings
@@ -303,15 +337,15 @@ export default async function BusinessListingDetailPage(
             </div>
             {relatedListings.length > 0 ? (
               <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {relatedListings.map((relatedListing) => (
-                  <li key={relatedListing.id}>
+                {relatedListings.map((relatedListing, index) => (
+                  <Reveal as="li" d={index} key={relatedListing.id} wipe>
                     <ListingCard listing={relatedListing} />
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             ) : (
               <div className="border-border bg-card rounded-lg border p-6">
-                <p className="text-brand-slate text-sm leading-6">
+                <p className="text-stone text-sm leading-6">
                   No other active opportunities are available to show right
                   now.
                 </p>
@@ -319,13 +353,13 @@ export default async function BusinessListingDetailPage(
             )}
           </section>
 
-          <p className="text-brand-slate mt-10 border-t border-border pt-5 text-xs leading-5">
+          <p className="text-stone mt-10 border-t border-border pt-5 text-xs leading-5">
             Opportunity information is subject to seller verification and
             independent buyer due diligence. Nothing on this page is an offer
             to sell or a guarantee of transaction terms.
           </p>
           <Link
-            className="text-brand-slate hover:text-brand-navy focus-visible:outline-brand-navy mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="text-stone hover:text-ink focus-visible:outline-brass-deep mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
             href="/businesses-for-sale"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />

@@ -4,7 +4,9 @@ import Link from "next/link";
 import { parseAsString, useQueryStates } from "nuqs";
 import { ArrowRight, Compass } from "lucide-react";
 
+import { Reveal } from "@/src/components/motion/reveal";
 import { franchisePathways } from "@/src/features/franchise/types";
+import { Roll } from "@/src/components/motion/roll";
 
 const diagnosticParsers = {
   goal: parseAsString.withDefault("existing"),
@@ -13,7 +15,7 @@ const diagnosticParsers = {
 };
 
 const selectClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 mt-1 min-h-11 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-sand text-ink focus-visible:border-brass-deep focus-visible:ring-brass-deep mt-3 min-h-11 w-full rounded-full border px-4 text-sm font-normal focus-visible:ring-2 focus-visible:outline-none";
 
 export function recommendFranchisePathway(
   goal: string,
@@ -48,110 +50,136 @@ export function FranchiseDiagnostic() {
   );
   const recommendationHref = `/franchise-opportunities?pathway=${recommended}#franchise-opportunities`;
 
+  const stepNumber =
+    "text-brass-deep text-[2rem] leading-none font-semibold tabular-nums";
+  const stepLabel = "text-ink mt-3 block text-[0.95rem] font-medium";
+
   return (
-    <section
+    <Reveal
       aria-labelledby="franchise-diagnostic-heading"
-      className="bg-brand-navy text-primary-foreground grid gap-8 rounded-xl p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center"
+      as="section"
+      className="border-line bg-paper overflow-hidden rounded-[14px] border"
       id="franchise-diagnostic"
     >
-      <div>
-        <p className="text-brand-gold inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase">
+      <div className="border-line border-b p-6 sm:p-8">
+        <p className="eyebrow text-brass-deep inline-flex items-center gap-2">
           <Compass aria-hidden="true" className="size-4" />
           Find your starting point
         </p>
         <h2
-          className="font-heading mt-3 text-3xl leading-tight font-semibold sm:text-4xl"
+          className="type-h2 text-ink mt-4 max-w-2xl"
           id="franchise-diagnostic-heading"
         >
-          A pathway that starts with your goals
+          A pathway that starts with your <em className="accent-word">goals</em>.
         </h2>
-        <p className="text-primary-foreground/80 mt-4 text-sm leading-6">
+        <p className="text-stone mt-4 max-w-2xl text-sm leading-6">
           Answer a few questions for a discussion prompt—not a recommendation
           about a specific brand, investment, or expected result.
         </p>
       </div>
 
-      <div className="border-primary-foreground/20 bg-card grid gap-4 rounded-lg border p-5 text-brand-navy sm:grid-cols-2 sm:p-6">
-        <label
-          className="text-brand-navy block text-sm font-semibold"
-          htmlFor="franchise-diagnostic-goal"
-        >
-          What are you exploring?
-          <select
-            className={selectClassName}
-            id="franchise-diagnostic-goal"
-            onChange={(event) => void setAnswers({ goal: event.target.value })}
-            value={answers.goal}
-          >
-            <option value="existing">An existing franchise business</option>
-            <option value="new">A new franchise location</option>
-            <option value="develop">Developing a territory</option>
-            <option value="convert">Converting an existing business</option>
-            <option value="advice">Help comparing franchise models</option>
-          </select>
-        </label>
-
-        <label
-          className="text-brand-navy block text-sm font-semibold"
-          htmlFor="franchise-diagnostic-style"
-        >
-          How would you like to be involved?
-          <select
-            className={selectClassName}
-            id="franchise-diagnostic-style"
-            onChange={(event) =>
-              void setAnswers({ operatingStyle: event.target.value })
-            }
-            value={answers.operatingStyle}
-          >
-            <option value="hands-on">Hands-on owner / operator</option>
-            <option value="manager">Owner with a management team</option>
-            <option value="multi-unit">Multi-unit development</option>
-            <option value="undecided">Still deciding</option>
-          </select>
-        </label>
-
-        <label
-          className="text-brand-navy block text-sm font-semibold sm:col-span-2"
-          htmlFor="franchise-diagnostic-growth"
-        >
-          What scale are you considering?
-          <select
-            className={selectClassName}
-            id="franchise-diagnostic-growth"
-            onChange={(event) => void setAnswers({ growth: event.target.value })}
-            value={answers.growth}
-          >
-            <option value="single">One location or territory</option>
-            <option value="multi">Several locations over time</option>
-            <option value="regional">A broader regional territory</option>
-          </select>
-        </label>
-
-        {recommendation ? (
-          <div
-            aria-live="polite"
-            className="border-border bg-secondary mt-1 rounded-md border p-4 sm:col-span-2"
-          >
-            <p className="text-brand-bronze text-xs font-bold tracking-[0.12em] uppercase">
-              A starting point to discuss
-            </p>
-            <h3 className="font-heading text-brand-navy mt-2 text-lg font-semibold">
-              {recommendation.label}
-            </h3>
-            <p className="text-brand-slate mt-1 text-sm leading-5">
-              {recommendation.description}
-            </p>
-            <Link
-              className="bg-brand-navy text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-brand-bronze mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
-              href={recommendationHref}
+      <ol className="divide-line grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
+        <li className="p-6 sm:p-8">
+          <span aria-hidden="true" className={stepNumber}>
+            01
+          </span>
+          <label className={stepLabel} htmlFor="franchise-diagnostic-goal">
+            What are you exploring?
+            <select
+              className={selectClassName}
+              id="franchise-diagnostic-goal"
+              onChange={(event) =>
+                void setAnswers({ goal: event.target.value })
+              }
+              value={answers.goal}
             >
-              Explore matching opportunities
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+              <option value="existing">An existing franchise business</option>
+              <option value="new">A new franchise location</option>
+              <option value="develop">Developing a territory</option>
+              <option value="convert">Converting an existing business</option>
+              <option value="advice">Help comparing franchise models</option>
+            </select>
+          </label>
+        </li>
+
+        <li className="p-6 sm:p-8">
+          <span aria-hidden="true" className={stepNumber}>
+            02
+          </span>
+          <label className={stepLabel} htmlFor="franchise-diagnostic-style">
+            How would you like to be involved?
+            <select
+              className={selectClassName}
+              id="franchise-diagnostic-style"
+              onChange={(event) =>
+                void setAnswers({ operatingStyle: event.target.value })
+              }
+              value={answers.operatingStyle}
+            >
+              <option value="hands-on">Hands-on owner / operator</option>
+              <option value="manager">Owner with a management team</option>
+              <option value="multi-unit">Multi-unit development</option>
+              <option value="undecided">Still deciding</option>
+            </select>
+          </label>
+        </li>
+
+        <li className="p-6 sm:p-8">
+          <span aria-hidden="true" className={stepNumber}>
+            03
+          </span>
+          <label className={stepLabel} htmlFor="franchise-diagnostic-growth">
+            What scale are you considering?
+            <select
+              className={selectClassName}
+              id="franchise-diagnostic-growth"
+              onChange={(event) =>
+                void setAnswers({ growth: event.target.value })
+              }
+              value={answers.growth}
+            >
+              <option value="single">One location or territory</option>
+              <option value="multi">Several locations over time</option>
+              <option value="regional">A broader regional territory</option>
+            </select>
+          </label>
+        </li>
+      </ol>
+
+      {recommendation ? (
+        <div
+          aria-live="polite"
+          className="bg-ink text-sand flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-end md:justify-between"
+        >
+          <div className="flex gap-5">
+            <span
+              aria-hidden="true"
+              className="text-brass text-[2rem] leading-none font-semibold tabular-nums"
+            >
+              04
+            </span>
+            <div>
+              <p className="eyebrow text-mist">
+                A starting point to discuss
+              </p>
+              <h3 className="font-heading text-sand mt-2 text-[1.9rem] leading-tight">
+                {recommendation.label}
+              </h3>
+              <p className="text-mist mt-2 max-w-2xl text-sm leading-6">
+                {recommendation.description}
+              </p>
+            </div>
           </div>
-        ) : null}
-      </div>
-    </section>
+          <Link
+            data-magnetic
+            className="bg-brass text-ink focus-visible:outline-brass inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 font-medium transition-colors hover:bg-[#c29b58] focus-visible:outline-2 focus-visible:outline-offset-2"
+            href={recommendationHref}
+          >
+            <Roll>Explore matching opportunities</Roll>
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+      ) : null}
+    </Reveal>
   );
 }

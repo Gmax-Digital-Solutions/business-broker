@@ -1,20 +1,32 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Font tokens. next/font sets --font-manrope / --font-space-grotesk on
+     <html>; these map them to the public token names. */
   --font-sans: var(--font-manrope);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-space-grotesk);
-  --color-brand-navy: var(--brand-navy);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-bronze: var(--brand-bronze);
-  --color-brand-slate: var(--brand-slate);
-  --color-brand-offwhite: var(--brand-offwhite);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Palmgate palette */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-sand: var(--sand);
+  --color-paper: var(--paper);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-stone: var(--stone);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -44,92 +56,298 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.3);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
 }
 
 :root {
-  --brand-navy: #0f172a;
-  --brand-gold: #d97706;
-  --brand-bronze: #b45309;
-  --brand-slate: #475569;
-  --brand-offwhite: #f8fafc;
-  --background: var(--brand-offwhite);
-  --foreground: var(--brand-navy);
-  --card: #ffffff;
-  --card-foreground: var(--brand-navy);
-  --popover: #ffffff;
-  --popover-foreground: var(--brand-navy);
-  --primary: var(--brand-navy);
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: var(--brand-navy);
-  --muted: #f1f5f9;
-  --muted-foreground: var(--brand-slate);
-  --accent: var(--brand-gold);
-  --accent-foreground: var(--brand-navy);
-  --destructive: #b91c1c;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: var(--brand-navy);
-  --chart-1: var(--brand-navy);
-  --chart-2: var(--brand-bronze);
-  --chart-3: var(--brand-gold);
-  --chart-4: var(--brand-slate);
-  --chart-5: #94a3b8;
-  --radius: 0.5rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: var(--brand-navy);
-  --sidebar-primary: var(--brand-navy);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: var(--brand-navy);
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: var(--brand-navy);
-}
+  /* Public font tokens (also usable outside Tailwind). */
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-.dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #172338;
-  --card-foreground: #f8fafc;
-  --popover: #172338;
-  --popover-foreground: #f8fafc;
-  --primary: #f8fafc;
-  --primary-foreground: #0f172a;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #cbd5e1;
-  --accent: #d97706;
-  --accent-foreground: #0f172a;
-  --destructive: #f87171;
-  --border: #334155;
-  --input: #334155;
-  --ring: #d97706;
-  --sidebar: #172338;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #f8fafc;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #334155;
-  --sidebar-ring: #d97706;
+  /* Easing tokens */
+  --eo: cubic-bezier(0.16, 1, 0.3, 1);
+  --eb: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ec: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --ink: #0e2a23;
+  --ink-2: #163a31;
+  --sand: #f4efe6;
+  --paper: #fbf8f2;
+  /* Buttons, rules and brass text on ink only (2.8:1 on sand: never small text there). */
+  --brass: #b08a4a;
+  /* Brass text under 24px on sand/paper/white: 5.3:1 on sand, 5.7:1 on paper. */
+  --brass-deep: #7a5c2a;
+  --stone: #5e6b65;
+  --mist: #c9d3cd;
+  --line: #e2dacb;
+  --line-dark: rgb(244 239 230 / 0.14);
+
+  --background: var(--sand);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--sand);
+  --secondary: #efe9dd;
+  --secondary-foreground: var(--ink);
+  --muted: #efe9dd;
+  --muted-foreground: var(--stone);
+  --accent: var(--brass);
+  --accent-foreground: var(--ink);
+  --destructive: #a3261c;
+  --border: var(--line);
+  --input: #d6ccb9;
+  --ring: var(--brass);
+  --chart-1: var(--ink);
+  --chart-2: var(--brass);
+  --chart-3: var(--stone);
+  --chart-4: var(--brass-deep);
+  --chart-5: var(--mist);
+  --radius: 14px;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--sand);
+  --sidebar-accent: #efe9dd;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brass);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    /* Neither font has an italic: never let the browser fake one. */
+    font-synthesis-style: none;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  p {
+    max-width: 62ch;
+  }
+  .font-heading {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--brass);
+    color: var(--ink);
+  }
+}
+
+/* ---------- Type scale ---------- */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(48px, 7.2vw, 112px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Inner-page h1s: lower max than the home hero, as they sit in narrower columns. */
+@utility type-display-sm {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(48px, 7.2vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Stat numbers use the body font with fixed-width digits. */
+@utility type-stat {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(40px, 5vw, 80px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Labels / eyebrows / tags */
+@utility eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Emphasis word in a heading: same font and weight, set apart by color only.
+   Brass on ink surfaces (headings there are text-sand), brass-deep on light. */
+@utility accent-word {
+  color: var(--brass-deep);
+  font-style: normal;
+  .text-sand & {
+    color: var(--brass);
+  }
+}
+
+/* Hide the demo banner before first paint once a visitor has dismissed it. */
+[data-demo-banner-dismissed] .demo-banner {
+  display: none;
+}
+
+/* ================= Motion =================
+   Rules: animate transform / opacity / clip-path only. Content is hidden for an
+   entrance only while JS is running (<html data-js>) and motion is allowed. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveals: <Reveal> takes over (sets data-revealed) after hydration. */
+  [data-js] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+  }
+}
+
+/* Page-open curtain (app/template.tsx). Only shown when JS runs and motion is
+   allowed; a CSS failsafe removes it even if scripts never start. */
+.page-curtain {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .page-curtain {
+    display: flex;
+    animation: curtain-failsafe 0s linear 4s forwards;
+  }
+}
+@keyframes curtain-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Rolling label: the text rolls up and a copy (text-shadow) rolls in. */
+.roll {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  height: 1.3em;
+  line-height: 1.3em;
+}
+.roll > span {
+  display: inline-block;
+  text-shadow: 0 1.3em currentColor;
+  transition: transform 0.55s var(--eo);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover > .roll > span,
+  :is(a, button):hover > * > .roll > span,
+  :is(a, button):focus-visible > .roll > span {
+    transform: translateY(-1.3em);
+  }
+}
+
+/* Custom cursor (pointer: fine only; html.has-cursor set by CustomCursor). */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: auto !important;
+}
+
+/* Card image zoom on hover. */
+.img-zoom img {
+  transition: transform 900ms var(--eo);
+}
+.group:hover .img-zoom img,
+.group:focus-within .img-zoom img {
+  transform: scale(1.06);
+}
+
+/* Brass top rule that grows on hover (scaleX, not width). */
+.rule-grow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--brass);
+  transform: scaleX(0.08);
+  transform-origin: left;
+  transition: transform 600ms var(--eo);
+}
+.rule-grow:hover::before,
+.rule-grow:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Sell/Buy cards: the hovered card lifts, the other dims. */
+@media (hover: hover) and (pointer: fine) {
+  .dim-siblings > * {
+    transition:
+      opacity 500ms var(--eo),
+      transform 500ms var(--eo);
+  }
+  .dim-siblings:hover > :not(:hover) {
+    opacity: 0.6;
+  }
+  .dim-siblings > :hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Arrow slides on hover. */
+.arrow-slide svg {
+  transition: transform 450ms var(--eo);
+}
+:is(a, button):hover .arrow-slide svg,
+a.arrow-slide:hover svg {
+  transform: translateX(6px);
+}
+
+/* Advisory row title shift. */
+.shift-title {
+  transition: transform 500ms var(--eo);
+}
+.group:hover .shift-title {
+  transform: translateX(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .group:hover .img-zoom img,
+  .group:focus-within .img-zoom img,
+  .group:hover .shift-title,
+  .dim-siblings > :hover {
+    transform: none;
   }
 }

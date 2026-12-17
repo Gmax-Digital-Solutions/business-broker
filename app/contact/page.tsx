@@ -10,14 +10,16 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { SplitHeading } from "@/src/components/motion/split-heading";
+import { Reveal } from "@/src/components/motion/reveal";
 import { SiteFooter } from "@/src/components/site-footer";
 import { SiteHeader } from "@/src/components/site-header";
 import { ContactInquiryForm } from "./inquiry-form";
 
 export const metadata: Metadata = {
-  title: "Contact | Business Broker World",
+  title: "Contact | Palmgate Business Advisors",
   description:
-    "Send a business or commercial property inquiry to Business Broker World. Share only basic contact details and non-confidential information.",
+    "Send a business or commercial property inquiry to Palmgate Business Advisors. Share only basic contact details and non-confidential information.",
 };
 
 const inquiryGuidance = [
@@ -39,14 +41,14 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-brand-offwhite">
-        <section className="border-border bg-card border-b">
+      <main className="flex-1 bg-sand">
+        <section className="border-line bg-sand border-b">
           <div className="mx-auto max-w-[1440px] px-5 pt-7 pb-10 sm:px-8 sm:pt-10 sm:pb-12 lg:px-10 lg:pb-14">
-            <nav aria-label="Breadcrumb" className="text-brand-slate mb-7 text-sm">
+            <nav aria-label="Breadcrumb" className="text-stone mb-7 text-sm">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
                   <Link
-                    className="hover:text-brand-navy focus-visible:outline-brand-navy rounded-sm focus-visible:outline-2"
+                    className="hover:text-ink focus-visible:outline-brass-deep rounded-sm focus-visible:outline-2"
                     href="/"
                   >
                     Home
@@ -55,7 +57,7 @@ export default function ContactPage() {
                 <li aria-hidden="true">
                   <ChevronRight className="size-4" />
                 </li>
-                <li aria-current="page" className="text-brand-navy font-semibold">
+                <li aria-current="page" className="text-ink font-semibold">
                   Contact
                 </li>
               </ol>
@@ -63,28 +65,28 @@ export default function ContactPage() {
 
             <div className="grid gap-6 border-b border-border pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.65fr)] lg:items-end lg:gap-10">
               <div>
-                <p className="bg-secondary text-brand-bronze inline-flex items-center gap-2 rounded-sm px-3 py-2 text-[0.65rem] font-bold tracking-[0.14em] uppercase">
+                <Reveal after={0.3} as="p" className="eyebrow text-brass-deep inline-flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="bg-brand-gold size-2 rounded-full"
+                    className="bg-brass size-2 rounded-full"
                   />
                   Business and commercial inquiries
-                </p>
-                <h1 className="font-heading text-brand-navy mt-4 max-w-4xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
+                </Reveal>
+                <SplitHeading as="h1" play="load" className="type-display-sm font-heading text-ink mt-4 max-w-4xl">
                   Start a conversation.
-                </h1>
-                <p className="text-brand-slate mt-4 max-w-3xl text-base leading-7 sm:text-lg">
+                </SplitHeading>
+                <Reveal after={0.45} as="p" className="text-stone mt-4 max-w-3xl text-base leading-7 sm:text-lg">
                   Tell us what you are exploring in business sales,
                   acquisitions, or commercial real estate across Southwest
                   Florida. A brief, non-confidential message is a good place to
                   begin.
-                </p>
+                </Reveal>
               </div>
 
-              <p className="border-border bg-background text-brand-slate flex items-start gap-3 rounded-lg border p-4 text-sm leading-6">
+              <p className="border-border bg-background text-stone flex items-start gap-3 rounded-lg border p-4 text-sm leading-6">
                 <CircleAlert
                   aria-hidden="true"
-                  className="text-brand-bronze mt-0.5 size-5 shrink-0"
+                  className="text-brass-deep mt-0.5 size-5 shrink-0"
                 />
                 This public form is not a secure document channel. Submitting it
                 does not guarantee confidentiality or create an advisory or
@@ -105,11 +107,11 @@ export default function ContactPage() {
               aria-labelledby="contact-guidance-heading"
               className="border-border bg-card rounded-lg border p-5 sm:p-6"
             >
-              <p className="font-heading text-brand-bronze text-xs font-bold tracking-[0.16em] uppercase">
+              <p className="eyebrow text-brass-deep">
                 Before you send
               </p>
               <h2
-                className="font-heading text-brand-navy mt-3 text-2xl font-semibold"
+                className="font-heading text-ink mt-3 text-2xl leading-[1.1]"
                 id="contact-guidance-heading"
               >
                 A useful first step
@@ -122,13 +124,13 @@ export default function ContactPage() {
                     <li className="flex items-start gap-3" key={item.title}>
                       <Icon
                         aria-hidden="true"
-                        className="text-brand-bronze mt-0.5 size-5 shrink-0"
+                        className="text-brass-deep mt-0.5 size-5 shrink-0"
                       />
                       <div>
-                        <h3 className="font-semibold text-brand-navy">
+                        <h3 className="font-semibold text-ink">
                           {item.title}
                         </h3>
-                        <p className="text-brand-slate mt-1 text-sm leading-6">
+                        <p className="text-stone mt-1 text-sm leading-6">
                           {item.description}
                         </p>
                       </div>
@@ -138,7 +140,7 @@ export default function ContactPage() {
               </ul>
             </section>
 
-            <figure className="border-border bg-brand-navy relative aspect-[4/3] overflow-hidden rounded-lg border">
+            <figure className="border-border bg-ink relative aspect-[4/3] overflow-hidden rounded-lg border">
               <Image
                 alt="Waterfront buildings and marina in Sarasota, Florida"
                 className="object-cover"
@@ -148,11 +150,11 @@ export default function ContactPage() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/10 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent"
               />
-              <figcaption className="text-primary-foreground absolute right-4 bottom-4 left-4 rounded-md border border-primary-foreground/20 bg-brand-navy/75 px-4 py-3">
+              <figcaption className="text-primary-foreground absolute right-4 bottom-4 left-4 rounded-md border border-primary-foreground/20 bg-ink/75 px-4 py-3">
                 <span className="flex items-center gap-2 text-sm font-semibold">
-                  <MapPin aria-hidden="true" className="text-brand-gold size-4" />
+                  <MapPin aria-hidden="true" className="text-brass size-4" />
                   Southwest Florida focus
                 </span>
                 <span className="mt-1 block text-xs leading-5 text-primary-foreground/80">
@@ -166,7 +168,7 @@ export default function ContactPage() {
               className="border-border bg-background rounded-lg border p-5 sm:p-6"
             >
               <h2
-                className="font-heading text-brand-navy text-lg font-semibold"
+                className="font-heading text-ink text-lg leading-[1.1]"
                 id="contact-resources-heading"
               >
                 Looking for a specific next step?
@@ -188,7 +190,7 @@ export default function ContactPage() {
                 ].map((item) => (
                   <li key={item.href}>
                     <Link
-                      className="text-brand-bronze hover:text-brand-navy focus-visible:outline-brand-navy inline-flex min-h-11 items-center gap-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="text-brass-deep hover:text-ink focus-visible:outline-brass-deep inline-flex min-h-11 items-center gap-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
                       href={item.href}
                     >
                       {item.label}

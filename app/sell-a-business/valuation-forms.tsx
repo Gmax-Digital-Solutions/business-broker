@@ -18,7 +18,7 @@ import { submitFullValuation, submitQuickValuation } from "./actions";
 
 const initialState: LeadActionState = { status: "idle", message: "" };
 const controlClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 const fullFormSteps = ["Contact", "Business", "Financials", "Review"];
 const fullFormErrorSteps = [
   ["fullName", "email", "phone", "preferredContact"],
@@ -75,7 +75,7 @@ function SelectField({
   return (
     <div className="min-w-0">
       <label
-        className="text-brand-navy mb-1.5 block text-sm font-semibold"
+        className="text-ink mb-1.5 block text-sm font-semibold"
         htmlFor={id}
       >
         {label}
@@ -110,13 +110,13 @@ function ContactConsent({ id, errors }: { id: string; errors?: string[] }) {
         <input
           aria-describedby={errors?.[0] ? `${id}-error` : undefined}
           aria-invalid={Boolean(errors?.[0])}
-          className="border-input text-brand-navy mt-1 size-4 shrink-0 rounded-sm"
+          className="border-input text-ink mt-1 size-4 shrink-0 rounded-sm"
           id={id}
           name="consent"
           required
           type="checkbox"
         />
-        <label className="text-brand-slate text-xs leading-5" htmlFor={id}>
+        <label className="text-stone text-xs leading-5" htmlFor={id}>
           I agree to be contacted about this request. My information will not be
           sold.
         </label>
@@ -158,7 +158,7 @@ export function QuickValuationForm() {
         />
         <div className="min-w-0">
           <label
-            className="text-brand-navy mb-1.5 block text-sm font-semibold"
+            className="text-ink mb-1.5 block text-sm font-semibold"
             htmlFor="quick-email"
           >
             Email address
@@ -181,7 +181,7 @@ export function QuickValuationForm() {
       </div>
       <ContactConsent id="quick-consent" errors={state.fieldErrors?.consent} />
       <Button
-        className="min-h-12 w-full bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
+        className="min-h-12 w-full bg-brass text-ink hover:bg-brass/90"
         disabled={pending}
         type="submit"
       >
@@ -211,7 +211,7 @@ function TextField({
   return (
     <div className="min-w-0">
       <label
-        className="text-brand-navy mb-1.5 block text-sm font-semibold"
+        className="text-ink mb-1.5 block text-sm font-semibold"
         htmlFor={id}
       >
         {label}
@@ -291,8 +291,8 @@ export function FullValuationForm() {
               <span
                 className={
                   isCurrent || isComplete
-                    ? "bg-brand-navy text-primary-foreground flex size-8 items-center justify-center rounded-full text-sm font-bold"
-                    : "border-border text-brand-slate flex size-8 items-center justify-center rounded-full border text-sm font-bold"
+                    ? "bg-ink text-primary-foreground flex size-8 items-center justify-center rounded-full text-sm font-bold"
+                    : "border-border text-stone flex size-8 items-center justify-center rounded-full border text-sm font-bold"
                 }
               >
                 {step}
@@ -300,8 +300,8 @@ export function FullValuationForm() {
               <span
                 className={
                   isCurrent
-                    ? "text-brand-navy text-xs font-semibold"
-                    : "text-brand-slate text-xs"
+                    ? "text-ink text-xs font-semibold"
+                    : "text-stone text-xs"
                 }
               >
                 {name}
@@ -312,7 +312,7 @@ export function FullValuationForm() {
       </ol>
 
       <fieldset className="space-y-4" data-step="1" hidden={currentStep !== 1}>
-        <legend className="font-heading text-brand-navy mb-4 text-xl font-semibold">
+        <legend className="font-heading text-ink mb-4 text-xl">
           Your contact details
         </legend>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -350,7 +350,7 @@ export function FullValuationForm() {
       </fieldset>
 
       <fieldset className="space-y-4" data-step="2" hidden={currentStep !== 2}>
-        <legend className="font-heading text-brand-navy mb-4 text-xl font-semibold">
+        <legend className="font-heading text-ink mb-4 text-xl">
           About the business
         </legend>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -372,7 +372,7 @@ export function FullValuationForm() {
       </fieldset>
 
       <fieldset className="space-y-4" data-step="3" hidden={currentStep !== 3}>
-        <legend className="font-heading text-brand-navy mb-4 text-xl font-semibold">
+        <legend className="font-heading text-ink mb-4 text-xl">
           Financial overview and timing
         </legend>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -401,15 +401,15 @@ export function FullValuationForm() {
       </fieldset>
 
       <fieldset className="space-y-5" data-step="4" hidden={currentStep !== 4}>
-        <legend className="font-heading text-brand-navy mb-4 text-xl font-semibold">
+        <legend className="font-heading text-ink mb-4 text-xl">
           Review your request
         </legend>
-        <p className="text-brand-slate text-sm leading-6">
+        <p className="text-stone text-sm leading-6">
           We will use the details you provided to respond about a possible
           business sale. Do not include sensitive documents or account details.
         </p>
         <ContactConsent id="full-consent" errors={errors?.consent} />
-        <p className="text-brand-slate text-xs leading-5">
+        <p className="text-stone text-xs leading-5">
           Any valuation discussion is preliminary, subject to review, and not a
           formal appraisal or a guarantee of sale price or outcome.
         </p>
@@ -433,7 +433,7 @@ export function FullValuationForm() {
         )}
         {currentStep < fullFormSteps.length ? (
           <Button
-            className="min-h-12 bg-brand-navy text-primary-foreground hover:bg-brand-navy/90"
+            className="min-h-12 bg-ink text-primary-foreground hover:bg-ink/90"
             onClick={continueToNextStep}
             type="button"
           >
@@ -442,7 +442,7 @@ export function FullValuationForm() {
           </Button>
         ) : (
           <Button
-            className="min-h-12 bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
+            className="min-h-12 bg-brass text-ink hover:bg-brass/90"
             disabled={pending}
             type="submit"
           >

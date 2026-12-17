@@ -1,7 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, LockKeyhole, MapPin, Store } from "lucide-react";
 
+import { SampleBadge } from "@/src/components/sample-badge";
+import { getSampleImage } from "@/src/lib/sample-images";
 import type { PublicFranchiseOpportunity } from "@/src/features/franchise/types";
+import { Roll } from "@/src/components/motion/roll";
 import {
   franchiseMarkets,
   franchisePathways,
@@ -24,51 +28,58 @@ export function FranchiseOpportunityCard({
   );
 
   return (
-    <article className="border-border bg-card flex h-full flex-col overflow-hidden rounded-lg border">
-      <div className="bg-gradient-to-br from-brand-navy via-brand-navy to-brand-slate text-primary-foreground relative flex min-h-36 items-start justify-between gap-4 p-5">
-        <Store
-          aria-hidden="true"
-          className="text-brand-gold size-10 shrink-0"
-          strokeWidth={1.4}
+    <article data-cursor="view" className="group border-line bg-paper flex h-full flex-col overflow-hidden rounded-[14px] border transition-shadow duration-500 hover:shadow-[0_24px_50px_-28px_rgb(14_42_35/0.35)]">
+      <div data-wipe className="img-zoom bg-ink relative aspect-[16/10] overflow-hidden">
+        <Image
+          alt=""
+          className="object-cover"
+          fill
+          sizes="(min-width: 1280px) 440px, (min-width: 768px) 50vw, 100vw"
+          src={getSampleImage("franchise", opportunity.slug)}
         />
         {opportunity.illustrative ? (
-          <span className="bg-brand-offwhite text-brand-bronze rounded-sm px-2 py-1 text-[0.65rem] font-bold tracking-wider uppercase">
+          <span className="eyebrow bg-paper/90 text-brass-deep absolute top-3 left-3 rounded-full px-2.5 py-1">
             Illustrative preview
           </span>
         ) : null}
-        <p className="text-brand-gold absolute right-4 bottom-3 left-4 truncate text-[0.65rem] font-bold tracking-[0.12em] uppercase">
-          {sector?.label ?? "Franchise opportunity"}
-        </p>
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="eyebrow text-stone inline-flex items-center gap-1.5 truncate">
+            <Store aria-hidden="true" className="size-3.5" />
+            {sector?.label ?? "Franchise opportunity"}
+          </p>
+          <SampleBadge />
+        </div>
         <div className="flex flex-wrap gap-2">
-          <span className="bg-secondary text-brand-bronze rounded-sm px-2 py-1 text-xs font-semibold">
+          <span className="border-line text-ink rounded-full border px-3 py-1 text-xs font-medium">
             {pathway?.label ?? "Franchise"}
           </span>
-          <span className="text-brand-slate inline-flex items-center gap-1 text-xs">
+          <span className="text-stone inline-flex items-center gap-1 text-xs">
             <MapPin aria-hidden="true" className="size-3.5" />
             {market?.label ?? "Southwest Florida"}
           </span>
         </div>
-        <h3 className="font-heading text-brand-navy mt-3 text-lg leading-snug font-semibold">
+        <h3 className="font-heading text-ink mt-4 text-[1.6rem] leading-[1.12]">
           {opportunity.title}
         </h3>
-        <p className="text-brand-slate mt-2 text-sm leading-6">
+        <p className="text-stone mt-2 text-sm leading-6">
           {opportunity.summary}
         </p>
-        <p className="text-brand-slate mt-4 flex items-start gap-2 text-xs leading-5">
+        <p className="text-stone mt-4 mb-5 flex items-start gap-2 text-xs leading-5">
           <LockKeyhole
             aria-hidden="true"
-            className="text-brand-bronze mt-0.5 size-3.5 shrink-0"
+            className="text-brass-deep mt-0.5 size-3.5 shrink-0"
           />
           Brand identity and financial details are not shown. Requests do not
           guarantee access or availability.
         </p>
         <Link
-          className="bg-brand-bronze text-primary-foreground hover:bg-brand-bronze/90 focus-visible:outline-brand-navy mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          data-magnetic
+          className="border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-sand focus-visible:outline-brass-deep mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border px-5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           href="#franchise-strategy"
         >
-          Discuss this pathway
+          <Roll>Discuss this pathway</Roll>
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
       </div>

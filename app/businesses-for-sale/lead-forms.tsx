@@ -57,16 +57,16 @@ export function ListingSearchAlertForm({
 
   return (
     <section
-      className="bg-brand-navy text-primary-foreground rounded-lg p-6 sm:p-8"
+      className="bg-ink text-primary-foreground rounded-lg p-6 sm:p-8"
       id="save-search"
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="text-brand-gold inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase">
+          <p className="eyebrow text-brass inline-flex items-center gap-2">
             <BellRing aria-hidden="true" className="size-4" />
             Buyer network
           </p>
-          <h2 className="font-heading mt-3 text-2xl font-semibold sm:text-3xl">
+          <h2 className="font-heading mt-3 text-2xl sm:text-3xl leading-[1.1]">
             Save your search criteria
           </h2>
           <p className="text-primary-foreground/80 mt-2 text-sm leading-6">
@@ -104,7 +104,7 @@ export function ListingSearchAlertForm({
                 }
                 aria-invalid={Boolean(state.fieldErrors?.email)}
                 autoComplete="email"
-                className="bg-card text-brand-navy min-h-12"
+                className="bg-card text-ink min-h-12"
                 id="listing-alert-email"
                 name="email"
                 placeholder="you@example.com"
@@ -123,7 +123,7 @@ export function ListingSearchAlertForm({
                 state.fieldErrors?.consent ? "consent-error" : undefined
               }
               aria-invalid={Boolean(state.fieldErrors?.consent)}
-              className="border-primary-foreground/60 text-brand-navy mt-1 size-4 shrink-0 rounded-sm"
+              className="border-primary-foreground/60 text-ink mt-1 size-4 shrink-0 rounded-sm"
               id="listing-alert-consent"
               name="consent"
               required
@@ -142,7 +142,7 @@ export function ListingSearchAlertForm({
             name="consent"
           />
           <Button
-            className="min-h-12 bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
+            className="min-h-12 bg-brass text-ink hover:bg-brass/90"
             disabled={pending}
             type="submit"
           >
@@ -157,7 +157,7 @@ export function ListingSearchAlertForm({
 }
 
 const fieldClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
 function CriteriaField({
   children,
@@ -172,7 +172,7 @@ function CriteriaField({
 }) {
   return (
     <div>
-      <label className="text-brand-navy mb-1.5 block text-sm font-semibold" htmlFor={id}>
+      <label className="text-ink mb-1.5 block text-sm font-semibold" htmlFor={id}>
         {label}
       </label>
       {children}
@@ -203,23 +203,23 @@ export function BuyerCriteriaForm({
       id="buyer-criteria"
     >
       <div className="flex flex-col justify-center">
-        <p className="bg-brand-offwhite text-brand-bronze inline-flex w-fit items-center gap-2 rounded-sm px-3 py-2 text-xs font-bold tracking-[0.12em] uppercase">
+        <p className="eyebrow bg-sand text-brass-deep inline-flex w-fit items-center gap-2 rounded-full px-3 py-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Confidential buyer mandate
         </p>
-        <h2 className="font-heading text-brand-navy mt-4 text-3xl leading-tight font-semibold sm:text-4xl">
+        <h2 className="font-heading text-ink mt-4 text-3xl leading-[1.1] sm:text-4xl">
           Tell us what you’re looking for.
         </h2>
-        <p className="text-brand-slate mt-4 text-sm leading-6">
+        <p className="text-stone mt-4 text-sm leading-6">
           Share your acquisition criteria and an advisor can discuss suitable
           opportunities and the qualification process.
         </p>
-        <p className="text-brand-slate mt-5 text-xs leading-5">
+        <p className="text-stone mt-5 text-xs leading-5">
           Financial and identifying information about a listing is not shown
           here. Access is considered individually after qualification and an
           executed NDA. A request does not guarantee access or availability.
         </p>
-        <p className="text-brand-slate mt-3 text-xs leading-5">
+        <p className="text-stone mt-3 text-xs leading-5">
           Any financing, including SBA 7(a), is subject to lender approval and
           underwriting.
         </p>
@@ -227,14 +227,14 @@ export function BuyerCriteriaForm({
 
       <form
         action={formAction}
-        className="border-border bg-brand-offwhite space-y-4 rounded-lg border p-5 sm:p-6"
+        className="border-border bg-sand space-y-4 rounded-lg border p-5 sm:p-6"
       >
         {targetIsListed ? (
           <div className="bg-card border-border rounded-md border p-3">
-            <p className="text-brand-slate text-xs font-semibold">
+            <p className="text-stone text-xs font-semibold">
               Selected confidential opportunity
             </p>
-            <p className="text-brand-navy mt-1 text-sm font-semibold">
+            <p className="text-ink mt-1 text-sm font-semibold">
               {target.title}
             </p>
             <input
@@ -403,14 +403,14 @@ export function BuyerCriteriaForm({
                 state.fieldErrors?.consent ? "criteria-consent-error" : undefined
               }
               aria-invalid={Boolean(state.fieldErrors?.consent)}
-              className="accent-brand-navy mt-1 size-4 shrink-0"
+              className="accent-ink mt-1 size-4 shrink-0"
               id="criteria-consent"
               name="consent"
               required
               type="checkbox"
             />
             <label
-              className="text-brand-slate text-xs leading-5"
+              className="text-stone text-xs leading-5"
               htmlFor="criteria-consent"
             >
               I consent to being contacted about my buyer criteria.
@@ -422,14 +422,14 @@ export function BuyerCriteriaForm({
           />
         </div>
         <Button
-          className="bg-brand-bronze text-primary-foreground hover:bg-brand-bronze/90 min-h-12 w-full"
+          className="bg-brass text-ink hover:bg-brass/90 min-h-12 w-full"
           disabled={pending}
           type="submit"
         >
           {pending ? "Submitting…" : "Submit confidential buyer criteria"}
           <ArrowRight aria-hidden="true" className="size-4" />
         </Button>
-        <p className="text-brand-slate text-center text-xs">
+        <p className="text-stone text-center text-xs">
           Your contact details are used to respond to this request.
         </p>
         <FormMessage state={state} />

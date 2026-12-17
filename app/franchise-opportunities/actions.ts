@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import type { FranchiseActionState } from "@/src/features/franchise/types";
+import { sendLeadNotification } from "@/src/lib/lead-notifications";
 import { getPrismaClient } from "@/src/lib/prisma";
 
 const inquirySchema = z.object({
@@ -126,6 +127,20 @@ export async function submitFranchiseStrategy(
       message: "We couldn't submit your request. Please try again.",
     };
   }
+
+  await sendLeadNotification({
+    form: "Franchise strategy request",
+    fields: {
+      fullName: parsed.data.fullName,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      preferredPathway: parsed.data.preferredPathway,
+      market: parsed.data.market,
+      sector: parsed.data.sector,
+      capitalBand: parsed.data.capitalBand,
+      timeframe: parsed.data.timeframe,
+    },
+  });
 
   return {
     status: "success",

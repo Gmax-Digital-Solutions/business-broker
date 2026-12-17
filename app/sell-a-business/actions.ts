@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 
+import { sendLeadNotification } from "@/src/lib/lead-notifications";
 import { getPrismaClient } from "@/src/lib/prisma";
 import type { LeadActionState } from "@/src/features/listings/types";
 import { listingAreas } from "@/src/features/listings/types";
@@ -100,6 +101,8 @@ async function saveValuationRequest(
       message: "We couldn't submit your request. Please try again.",
     };
   }
+
+  await sendLeadNotification({ form: "Valuation request", fields: data });
 
   return {
     status: "success",

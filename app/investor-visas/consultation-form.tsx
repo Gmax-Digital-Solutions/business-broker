@@ -18,7 +18,7 @@ const initialState: InvestorVisaActionState = {
 };
 
 const selectClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
 function FieldError({
   errors,
@@ -50,7 +50,7 @@ function ConsultationField({
   return (
     <div>
       <label
-        className="text-brand-navy mb-1.5 block text-sm font-semibold"
+        className="text-ink mb-1.5 block text-sm font-semibold"
         htmlFor={id}
       >
         {label}
@@ -80,17 +80,17 @@ export function InvestorVisaConsultationForm() {
       id="investor-consultation"
     >
       <div>
-        <p className="text-brand-bronze inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase">
+        <p className="eyebrow text-brass-deep inline-flex items-center gap-2">
           <ShieldCheck aria-hidden="true" className="size-4" />
           Cross-border business inquiry
         </p>
         <h2
-          className="font-heading text-brand-navy mt-3 text-3xl leading-tight font-semibold sm:text-4xl"
+          className="font-heading text-ink mt-3 text-3xl leading-[1.1] sm:text-4xl"
           id="investor-consultation-heading"
         >
           Start with your business goals
         </h2>
-        <p className="text-brand-slate mt-4 text-sm leading-6">
+        <p className="text-stone mt-4 text-sm leading-6">
           Share basic contact information and the business path you are
           considering. We can follow up about brokerage next steps, not visa
           eligibility or legal strategy.
@@ -102,12 +102,12 @@ export function InvestorVisaConsultationForm() {
             "A business inquiry does not guarantee a visa or financing",
           ].map((item) => (
             <li
-              className="text-brand-slate flex items-start gap-2 text-sm leading-5"
+              className="text-stone flex items-start gap-2 text-sm leading-5"
               key={item}
             >
               <ShieldCheck
                 aria-hidden="true"
-                className="text-brand-bronze mt-0.5 size-4 shrink-0"
+                className="text-brass-deep mt-0.5 size-4 shrink-0"
               />
               {item}
             </li>
@@ -219,14 +219,14 @@ export function InvestorVisaConsultationForm() {
           <div className="flex items-start gap-2">
             <input
               {...errorProps("consent", "investor-consent")}
-              className="accent-brand-navy mt-1 size-4 shrink-0"
+              className="accent-ink mt-1 size-4 shrink-0"
               id="investor-consent"
               name="consent"
               required
               type="checkbox"
             />
             <label
-              className="text-brand-slate text-xs leading-5"
+              className="text-stone text-xs leading-5"
               htmlFor="investor-consent"
             >
               I agree to be contacted about this business inquiry.
@@ -238,13 +238,13 @@ export function InvestorVisaConsultationForm() {
           />
         </div>
 
-        <p className="text-brand-slate text-xs leading-5">
+        <p className="text-stone text-xs leading-5">
           Do not include passport details, citizenship information, immigration
           documents, or other sensitive personal information.
         </p>
 
         <Button
-          className="min-h-11 bg-brand-bronze text-primary-foreground hover:bg-brand-bronze/90"
+          className="min-h-11 bg-brass text-ink hover:bg-brass/90"
           disabled={pending}
           type="submit"
         >

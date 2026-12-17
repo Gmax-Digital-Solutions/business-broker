@@ -28,7 +28,7 @@ const queryParsers = {
 
 const queryOptions = { history: "push" as const, shallow: false, scroll: false };
 const fieldClassName =
-  "border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 mt-1 min-h-11 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none";
+  "border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 mt-1 min-h-11 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
 function FilterPanel({ idPrefix }: { idPrefix: string }) {
   const [filters, setFilters] = useQueryStates(queryParsers, queryOptions);
@@ -53,12 +53,12 @@ function FilterPanel({ idPrefix }: { idPrefix: string }) {
   return (
     <div className="border-border bg-card space-y-5 rounded-lg border p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-brand-navy inline-flex items-center gap-2 text-lg font-semibold">
+        <h2 className="font-heading text-ink inline-flex items-center gap-2 text-lg leading-[1.1]">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Refine opportunities
         </h2>
         <button
-          className="text-brand-bronze focus-visible:outline-brand-navy min-h-11 px-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-2"
+          className="text-brass-deep focus-visible:outline-brass-deep min-h-11 px-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-2"
           onClick={clearFilters}
           type="button"
         >
@@ -67,7 +67,7 @@ function FilterPanel({ idPrefix }: { idPrefix: string }) {
       </div>
 
       <label
-        className="text-brand-slate block text-xs font-semibold"
+        className="text-stone block text-xs font-semibold"
         htmlFor={pathwayId}
       >
         Franchise pathway
@@ -87,7 +87,7 @@ function FilterPanel({ idPrefix }: { idPrefix: string }) {
       </label>
 
       <label
-        className="text-brand-slate block text-xs font-semibold"
+        className="text-stone block text-xs font-semibold"
         htmlFor={sectorId}
       >
         Industry sector
@@ -107,7 +107,7 @@ function FilterPanel({ idPrefix }: { idPrefix: string }) {
       </label>
 
       <label
-        className="text-brand-slate block text-xs font-semibold"
+        className="text-stone block text-xs font-semibold"
         htmlFor={marketId}
       >
         Geographic focus
@@ -152,9 +152,9 @@ export function FranchiseOpportunityToolbar({
 
   return (
     <div className="border-border bg-background/95 mb-6 flex flex-col gap-3 border-y px-5 py-3 backdrop-blur sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-      <p className="text-brand-navy text-sm font-semibold">
+      <p className="text-ink text-sm font-semibold">
         {total} public {total === 1 ? "opportunity" : "opportunities"}
-        <span className="text-brand-slate ml-2 hidden text-xs font-normal sm:inline">
+        <span className="text-stone ml-2 hidden text-xs font-normal sm:inline">
           · Confidential brand and financial details are not shown
         </span>
       </p>
@@ -164,10 +164,10 @@ export function FranchiseOpportunityToolbar({
             <span className="sr-only">Search franchise opportunities</span>
             <Search
               aria-hidden="true"
-              className="text-brand-slate absolute top-1/2 left-3 size-4 -translate-y-1/2"
+              className="text-stone absolute top-1/2 left-3 size-4 -translate-y-1/2"
             />
             <input
-              className="border-input bg-card text-brand-navy focus-visible:border-brand-navy focus-visible:ring-brand-navy/20 min-h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="border-input bg-card text-ink focus-visible:border-ink focus-visible:ring-ink/20 min-h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:outline-none"
               defaultValue={filters.query}
               key={filters.query}
               maxLength={100}
@@ -199,12 +199,13 @@ export function FranchiseOpportunityToolbar({
             Filters
           </SheetTrigger>
           <SheetContent
+            data-lenis-prevent
             aria-describedby={undefined}
             className="gap-0 overflow-y-auto p-0 sm:max-w-md"
             side="right"
           >
             <SheetHeader className="border-border border-b px-5 py-4">
-              <SheetTitle className="font-heading text-brand-navy">
+              <SheetTitle className="font-heading text-ink">
                 Refine opportunities
               </SheetTitle>
             </SheetHeader>
@@ -222,7 +223,7 @@ export function FranchiseOpportunityFilterSidebar() {
   return (
     <aside
       aria-label="Franchise opportunity filters"
-      className="hidden lg:block"
+      className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto"
     >
       <FilterPanel idPrefix="franchise-desktop" />
     </aside>
@@ -247,9 +248,9 @@ export function FranchiseOpportunityPagination({
       aria-label="Franchise opportunity pages"
       className="border-border bg-card mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
     >
-      <p className="text-brand-slate text-sm">
-        Page <strong className="text-brand-navy">{page}</strong> of{" "}
-        <strong className="text-brand-navy">{totalPages}</strong>
+      <p className="text-stone text-sm">
+        Page <strong className="text-ink">{page}</strong> of{" "}
+        <strong className="text-ink">{totalPages}</strong>
       </p>
       <div className="flex items-center gap-2">
         <Button

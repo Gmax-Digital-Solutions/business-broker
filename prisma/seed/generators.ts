@@ -231,7 +231,7 @@ export function buildBusinessListingSeedRows(): BusinessListingSeed[] {
     const coordinates = jitterCoordinates(city.lat, city.lon, city.county);
 
     rows.push({
-      id: `BBW-${BUSINESS_LISTING_IDS_START + index}`,
+      id: `PGA-${BUSINESS_LISTING_IDS_START + index}`,
       slug: slugify(`${title} ${cityLabel} ${BUSINESS_LISTING_IDS_START + index}`),
       title,
       category: industry.category,
@@ -285,7 +285,7 @@ export function buildCommercialPropertySeedRows(): CommercialPropertySeed[] {
     const summary = `${config.label} property in ${cityName} with ${transactionType.toLowerCase()} opportunities, convenient access, and a ${faker.helpers.arrayElement(["strong tenant profile", "functional layout", "flexible floorplan", "visible commercial frontage"]).toLowerCase()} for continued operations.`;
 
     rows.push({
-      id: `BBW-${COMMERCIAL_IDS_START + index}`,
+      id: `PGA-${COMMERCIAL_IDS_START + index}`,
       slug: slugify(`${title} ${cityName} ${COMMERCIAL_IDS_START + index}`),
       title,
       propertyType,
@@ -319,7 +319,7 @@ export function buildFranchiseSeedRows(): FranchiseSeed[] {
     const summary = `${title} in ${cityName} offers an established operating base, a clear territory footprint, and a practical transition structure for a buyer who wants to build on local demand and recurring customer relationships.`;
 
     rows.push({
-      id: `BBW-${FRANCHISE_IDS_START + index}`,
+      id: `PGA-${FRANCHISE_IDS_START + index}`,
       slug: slugify(`${title} ${cityName} ${FRANCHISE_IDS_START + index}`),
       title,
       pathway,
@@ -378,7 +378,7 @@ export function buildSampleAssetPaths(): string[] {
   const result: string[] = [];
   for (const kind of assetKinds) {
     for (const variant of [1, 2, 3]) {
-      result.push(`/sample/${kind}-${variant}.svg`);
+      result.push(`/sample/${kind}-${variant}.jpg`);
     }
   }
 
